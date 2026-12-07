@@ -368,4 +368,10 @@ write(
   mark({ stroke: '#ffffff', sw: 6.5, r1: 50, wing: 17, cls: '', bg: '<rect x="0" y="0" width="120" height="120" rx="22" fill="#000" stroke="none"/>' }).replace('class="" ', ''),
 )
 
+// GitHub org avatar: white mark on the site's dark gray, square, padded. Upload by hand in the org settings.
+write(
+  'brand/avatar.svg',
+  mark({ stroke: '#fafafa', sw: 4.4, wing: 15, cls: '', viewBox: '-22 -22 164 164', bg: '<rect x="-22" y="-22" width="164" height="164" fill="#121214" stroke="none"/>', title: 'SIMON' }).replace('class="" ', '').replace('xmlns=', 'width="1024" height="1024" xmlns='),
+)
+
 console.log(`built: version ${version}, paper ${paper.sections} sections, ${paper.refs} references`)
