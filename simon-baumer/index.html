@@ -3,46 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>In memory of Simon Baumer | SIMON</title>
 <meta name="description" content="Simon Baumer (1983 to 2023), co-founder of OpenAssistant and the original architect of its platform. SIMON is inspired by and dedicated to him.">
 <link rel="canonical" href="https://simonprotocol.org/simon-baumer/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="/simon-baumer/index.md">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="In memory of Simon Baumer">
-<meta property="og:description" content="SIMON is inspired by and dedicated to Simon Baumer, who believed in an open and decentralized internet.">
+<meta property="og:site_name" content="SIMON">
+<meta property="og:title" content="In memory of Simon Baumer | SIMON">
+<meta property="og:description" content="Simon Baumer (1983 to 2023), co-founder of OpenAssistant and the original architect of its platform. SIMON is inspired by and dedicated to him.">
 <meta property="og:url" content="https://simonprotocol.org/simon-baumer/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="mark" href="/" aria-label="SIMON home">SIMON</a>
+  <a class="mark" href="/" aria-label="SIMON home"><svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M66.5,48.7 L86.5,14.1 M74.1,20.7 L86.5,14.1 L87.0,28.1"/><path d="M73.0,60.0 L113.0,60.0 M101.1,52.6 L113.0,60.0 L101.1,67.4"/><path d="M66.5,71.3 L86.5,105.9 M87.0,91.9 L86.5,105.9 L74.1,99.3"/><path d="M53.5,71.3 L33.5,105.9 M45.9,99.3 L33.5,105.9 L33.0,91.9"/><path d="M47.0,60.0 L7.0,60.0 M18.9,67.4 L7.0,60.0 L18.9,52.6"/><path d="M53.5,48.7 L33.5,14.1 M33.0,28.1 L33.5,14.1 L45.9,20.7"/></svg></a>
   <nav aria-label="Primary">
-    <a href="/#how">How it works</a>
-    <a href="/#start">Get started</a>
+    <a href="/#how-it-works">How It Works</a>
+    <a href="/#get-started">Get Started</a>
     <a href="/#network">Network</a>
     <a href="/paper/">Paper</a>
-    <a href="https://github.com/agnt-ai/simon-protocol">GitHub</a>
+    <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </header>
 <main class="memorial">
   <p class="eyebrow">In memory of</p>
   <h1>Simon Baumer</h1>
   <p class="years">1983 &ndash; 2023</p>
-
   <p>Simon Baumer was a co-founder of OpenAssistant and the original architect of the platform its assistants are built on. He passed away in the summer of 2023.</p>
   <p>He was a lifelong entrepreneur and techie, with a unique and palpable passion for life. He was an avid fisherman and adventurer, and a devoted husband and father.</p>
   <p>A few weeks before he died, Simon changed his LinkedIn profile to say one word.</p>
-
   <p class="builder">Builder.</p>
-
   <p>That is how he would want to be remembered.</p>
-  <p>He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on <a href="https://github.com/agnt-ai/simon-protocol">GitHub</a>.</p>
-  <p class="muted">More about Simon, and a photograph of him working on an early version of OpenAssistant in New York in June 2023, is at <a href="https://openassistant.us/simon">openassistant.us/simon</a>.</p>
+  <p>He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  <p class="muted">More about Simon, and a photograph of him working on an early version of OpenAssistant in New York in June 2023, is at <a href="https://openassistant.us/simon" target="_blank" rel="noopener noreferrer">openassistant.us/simon</a>.</p>
 </main>
 <footer>
-  <p><a href="/">simonprotocol.org</a> &middot; <a href="/paper/">Design paper</a> &middot; <a href="https://github.com/agnt-ai/simon-protocol">GitHub</a></p>
+  <p>Apache License 2.0, for the code and the documents. Source: <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">github.com/agnt-ai/simon-protocol</a>. Report a vulnerability: <a href="https://github.com/agnt-ai/simon-protocol/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
 </footer>
 </div>
+<script>(function(){
+  var blocks=document.querySelectorAll('pre');
+  blocks.forEach(function(pre){
+    var wrap=document.createElement('div');wrap.className='codewrap';
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';
+    b.setAttribute('aria-label','Copy code to clipboard');
+    b.addEventListener('click',function(){
+      var c=pre.cloneNode(true);c.querySelectorAll('.p').forEach(function(n){n.remove()});
+      var t=c.textContent.replace(/\n$/,'');
+      function done(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+      function fallback(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+    });
+    wrap.appendChild(b);
+  });
+})();</script>
 </body>
 </html>

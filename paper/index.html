@@ -3,32 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>SIMON: Simple Interoperable Messages Over Network | The SIMON design paper</title>
-<meta name="description" content="The SIMON design paper: the problem, the design, principals, the threat model and security properties, related work, limitations and status.">
+<meta name="description" content="The SIMON design paper (draft): the problem, the design, principals, the threat model and security properties, related work, limitations and status.">
 <link rel="canonical" href="https://simonprotocol.org/paper/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="/paper/simon.md">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SIMON: Simple Interoperable Messages Over Network">
-<meta property="og:description" content="The SIMON design paper (draft): the problem, the design, the threat model and what has not been shown.">
+<meta property="og:site_name" content="SIMON">
+<meta property="og:title" content="SIMON: Simple Interoperable Messages Over Network | The SIMON design paper">
+<meta property="og:description" content="The SIMON design paper (draft): the problem, the design, principals, the threat model and security properties, related work, limitations and status.">
 <meta property="og:url" content="https://simonprotocol.org/paper/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SIMON: Simple Interoperable Messages Over Network","url":"https://simonprotocol.org/paper/","license":"https://www.apache.org/licenses/LICENSE-2.0","isPartOf":{"@id":"https://simonprotocol.org/#site"},"encoding":{"@type":"MediaObject","contentUrl":"https://simonprotocol.org/paper/simon.md","encodingFormat":"text/markdown"}}</script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="mark" href="/" aria-label="SIMON home">SIMON</a>
+  <a class="mark" href="/" aria-label="SIMON home"><svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M66.5,48.7 L86.5,14.1 M74.1,20.7 L86.5,14.1 L87.0,28.1"/><path d="M73.0,60.0 L113.0,60.0 M101.1,52.6 L113.0,60.0 L101.1,67.4"/><path d="M66.5,71.3 L86.5,105.9 M87.0,91.9 L86.5,105.9 L74.1,99.3"/><path d="M53.5,71.3 L33.5,105.9 M45.9,99.3 L33.5,105.9 L33.0,91.9"/><path d="M47.0,60.0 L7.0,60.0 M18.9,67.4 L7.0,60.0 L18.9,52.6"/><path d="M53.5,48.7 L33.5,14.1 M33.0,28.1 L33.5,14.1 L45.9,20.7"/></svg></a>
   <nav aria-label="Primary">
-    <a href="/#how">How it works</a>
-    <a href="/#start">Get started</a>
+    <a href="/#how-it-works">How It Works</a>
+    <a href="/#get-started">Get Started</a>
+    <a href="/#network">Network</a>
     <a href="/paper/" aria-current="page">Paper</a>
-    <a href="https://github.com/agnt-ai/simon-protocol">GitHub</a>
+    <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </header>
 <main class="paper">
   <p class="eyebrow">Design paper</p>
   <h1>SIMON: Simple Interoperable Messages Over Network</h1>
   <p class="byline">The SIMON Protocol maintainers</p>
-  <p class="draftnote">Draft, 27 October 2026. Describes SIMON 1 (wire <code>v:1</code>), as specified in <code>spec/protocol.md</code> [<a class="cite" href="#ref-1">1</a>]. Where this paper and the specification differ, the specification governs. This page is rendered from <a href="https://github.com/agnt-ai/simon-protocol/blob/main/paper/simon.md">paper/simon.md</a>, where the source and its history live.</p>
+  <p class="draftnote">Draft, 27 October 2026. Describes SIMON 1 (wire <code>v:1</code>), as specified in <code>spec/protocol.md</code> [<a class="cite" href="#ref-1">1</a>]. Where this paper and the specification differ, the specification governs. Rendered from <a href="https://github.com/agnt-ai/simon-protocol/blob/main/paper/simon.md" target="_blank" rel="noopener noreferrer">paper/simon.md</a>. Markdown: <a href="/paper/simon.md">/paper/simon.md</a>.</p>
   <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
 <li><a href="#abstract">Abstract</a></li>
 <li><a href="#1-the-problem">1. The problem</a></li>
@@ -204,52 +212,69 @@ Nothing shows who holds a key, or whether a human is involved.</p>
 <p>SIMON is inspired by and dedicated to Simon Baumer, who believed in an open and decentralized internet.</p>
 <h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
 <ol>
-<li id="ref-1">The SIMON Protocol: SIMON 1 (wire <code>v:1</code>). <code>spec/protocol.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/protocol.md">https://github.com/agnt-ai/simon-protocol/blob/main/spec/protocol.md</a></li>
-<li id="ref-2">D. D. Clark. The Design Philosophy of the DARPA Internet Protocols. ACM SIGCOMM, 1988. <a href="https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf">https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf</a></li>
-<li id="ref-3">J. Klensin. Simple Mail Transfer Protocol. RFC 5321, 2008. <a href="https://www.rfc-editor.org/rfc/rfc5321">https://www.rfc-editor.org/rfc/rfc5321</a></li>
-<li id="ref-4">D. Crocker, T. Hansen, M. Kucherawy. DomainKeys Identified Mail (DKIM) Signatures. RFC 6376, 2011. <a href="https://www.rfc-editor.org/rfc/rfc6376">https://www.rfc-editor.org/rfc/rfc6376</a></li>
-<li id="ref-5">Agent2Agent (A2A) Protocol Specification, version 1.0, March 2026. <a href="https://a2a-protocol.org/latest/specification/">https://a2a-protocol.org/latest/specification/</a> (summary: <a href="https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients">https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients</a>)</li>
-<li id="ref-6">Model Context Protocol Specification, revision 2026-07-28. <a href="https://modelcontextprotocol.io/specification/2026-07-28">https://modelcontextprotocol.io/specification/2026-07-28</a></li>
-<li id="ref-7">S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, 2017. <a href="https://www.rfc-editor.org/rfc/rfc8032">https://www.rfc-editor.org/rfc/rfc8032</a></li>
-<li id="ref-8">K. Chalkias, F. Garillot, V. Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research, 2020. <a href="https://eprint.iacr.org/2020/1244">https://eprint.iacr.org/2020/1244</a></li>
-<li id="ref-9">NIST. Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. <a href="https://csrc.nist.gov/pubs/fips/204/final">https://csrc.nist.gov/pubs/fips/204/final</a></li>
-<li id="ref-10">A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://www.rfc-editor.org/rfc/rfc8785">https://www.rfc-editor.org/rfc/rfc8785</a></li>
-<li id="ref-11">M. Thomson. Version-Independent Properties of QUIC. RFC 8999, 2021. <a href="https://www.rfc-editor.org/rfc/rfc8999">https://www.rfc-editor.org/rfc/rfc8999</a></li>
-<li id="ref-12">The SIMON client API. <code>spec/client.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/client.md">https://github.com/agnt-ai/simon-protocol/blob/main/spec/client.md</a></li>
-<li id="ref-13">SIMON conversations profile. <code>spec/profiles/conversations.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/profiles/conversations.md">https://github.com/agnt-ai/simon-protocol/blob/main/spec/profiles/conversations.md</a></li>
-<li id="ref-14">N. Hardy. The Confused Deputy (or why capabilities might have been invented). ACM SIGOPS Operating Systems Review 22(4), 1988. <a href="https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html">https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html</a></li>
-<li id="ref-15">Domain-based Message Authentication, Reporting, and Conformance (DMARC). RFC 9989, May 2026. <a href="https://www.rfc-editor.org/rfc/rfc9989.html">https://www.rfc-editor.org/rfc/rfc9989.html</a></li>
-<li id="ref-16">H. Birge-Lee, Y. Sun, A. Edmundson, J. Rexford, P. Mittal. Bamboozling Certificate Authorities with BGP. USENIX Security, 2018. <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/birge-lee">https://www.usenix.org/conference/usenixsecurity18/presentation/birge-lee</a></li>
-<li id="ref-17">SIMON roadmap. <code>docs/roadmap.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/docs/roadmap.md">https://github.com/agnt-ai/simon-protocol/blob/main/docs/roadmap.md</a></li>
-<li id="ref-18">S. Kitterman. Sender Policy Framework (SPF). RFC 7208, 2014. <a href="https://www.rfc-editor.org/rfc/rfc7208">https://www.rfc-editor.org/rfc/rfc7208</a></li>
-<li id="ref-19">K. Andersen et al. The Authenticated Received Chain (ARC) Protocol. RFC 8617 (Experimental), 2019. <a href="https://www.rfc-editor.org/rfc/rfc8617">https://www.rfc-editor.org/rfc/rfc8617</a></li>
-<li id="ref-20">Matrix Specification. <a href="https://spec.matrix.org/latest/">https://spec.matrix.org/latest/</a></li>
-<li id="ref-21">C. Lemmer Webber, J. Tallon et al. ActivityPub. W3C Recommendation, 2018. <a href="https://www.w3.org/TR/activitypub/">https://www.w3.org/TR/activitypub/</a></li>
-<li id="ref-22">AT Protocol specifications. <a href="https://atproto.com/specs/atp">https://atproto.com/specs/atp</a></li>
-<li id="ref-23">Nostr Implementation Possibilities, NIP-01 (basic protocol) and NIP-05 (DNS-based identifiers). <a href="https://github.com/nostr-protocol/nips/blob/master/01.md">https://github.com/nostr-protocol/nips/blob/master/01.md</a> ; <a href="https://github.com/nostr-protocol/nips/blob/master/05.md">https://github.com/nostr-protocol/nips/blob/master/05.md</a></li>
-<li id="ref-24">P. Saint-Andre. Extensible Messaging and Presence Protocol (XMPP): Core. RFC 6120, 2011. <a href="https://www.rfc-editor.org/rfc/rfc6120">https://www.rfc-editor.org/rfc/rfc6120</a></li>
-<li id="ref-25">XEP-0220: Server Dialback. XMPP Standards Foundation. <a href="https://xmpp.org/extensions/xep-0220.html">https://xmpp.org/extensions/xep-0220.html</a></li>
-<li id="ref-26">P. Jones, G. Salgueiro, M. Jones, J. Smarr. WebFinger. RFC 7033, 2013. <a href="https://www.rfc-editor.org/rfc/rfc7033">https://www.rfc-editor.org/rfc/rfc7033</a></li>
-<li id="ref-27">Decentralized Identity Foundation. DIDComm Messaging v2.1. <a href="https://identity.foundation/didcomm-messaging/spec/v2.1/">https://identity.foundation/didcomm-messaging/spec/v2.1/</a></li>
-<li id="ref-28">IETF WIMSE Working Group. WIMSE Architecture, draft-ietf-wimse-arch-08, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/">https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/</a></li>
-<li id="ref-29">SPIFFE: Secure Production Identity Framework for Everyone. <a href="https://github.com/spiffe/spiffe">https://github.com/spiffe/spiffe</a></li>
-<li id="ref-30">R. Barnes et al. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. <a href="https://www.rfc-editor.org/rfc/rfc9420">https://www.rfc-editor.org/rfc/rfc9420</a></li>
-<li id="ref-31">IETF MIMI Working Group. MIMI message content, draft-ietf-mimi-content-09, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-mimi-content/">https://datatracker.ietf.org/doc/draft-ietf-mimi-content/</a></li>
-<li id="ref-32">IETF KEYTRANS Working Group. Key Transparency Protocol, draft-ietf-keytrans-protocol-05, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-keytrans-protocol/">https://datatracker.ietf.org/doc/draft-ietf-keytrans-protocol/</a></li>
-<li id="ref-33">M. S. Melara, A. Blankstein, J. Bonneau, E. W. Felten, M. J. Freedman. CONIKS: Bringing Key Transparency to End Users. USENIX Security, 2015. <a href="https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara">https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara</a></li>
-<li id="ref-34">Bluesky. Kicking off the ATP Working Group at the IETF, April 2026. <a href="https://atproto.com/blog/kicking-off-the-atp-working-group">https://atproto.com/blog/kicking-off-the-atp-working-group</a></li>
-<li id="ref-35">R. Barnes, K. Bhargavan, B. Lipp, C. Wood. Hybrid Public Key Encryption. RFC 9180, 2022. <a href="https://www.rfc-editor.org/rfc/rfc9180">https://www.rfc-editor.org/rfc/rfc9180</a></li>
-<li id="ref-36">B. Schwartz, M. Bishop, E. Nygren. Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records). RFC 9460, 2023. <a href="https://www.rfc-editor.org/rfc/rfc9460">https://www.rfc-editor.org/rfc/rfc9460</a></li>
-<li id="ref-37">J. Schaad, B. Ramsdell, S. Turner. Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Message Specification. RFC 8551, 2019. <a href="https://www.rfc-editor.org/rfc/rfc8551">https://www.rfc-editor.org/rfc/rfc8551</a></li>
-<li id="ref-38">P. Wouters, D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. <a href="https://www.rfc-editor.org/rfc/rfc9580">https://www.rfc-editor.org/rfc/rfc9580</a></li>
-<li id="ref-39">A. Backman, J. Richer, M. Sporny. HTTP Message Signatures. RFC 9421, 2024. <a href="https://www.rfc-editor.org/rfc/rfc9421">https://www.rfc-editor.org/rfc/rfc9421</a></li>
+<li id="ref-1">The SIMON Protocol: SIMON 1 (wire <code>v:1</code>). <code>spec/protocol.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/protocol.md" target="_blank" rel="noopener noreferrer">https://github.com/agnt-ai/simon-protocol/blob/main/spec/protocol.md</a></li>
+<li id="ref-2">D. D. Clark. The Design Philosophy of the DARPA Internet Protocols. ACM SIGCOMM, 1988. <a href="https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf" target="_blank" rel="noopener noreferrer">https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf</a></li>
+<li id="ref-3">J. Klensin. Simple Mail Transfer Protocol. RFC 5321, 2008. <a href="https://www.rfc-editor.org/rfc/rfc5321" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc5321</a></li>
+<li id="ref-4">D. Crocker, T. Hansen, M. Kucherawy. DomainKeys Identified Mail (DKIM) Signatures. RFC 6376, 2011. <a href="https://www.rfc-editor.org/rfc/rfc6376" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc6376</a></li>
+<li id="ref-5">Agent2Agent (A2A) Protocol Specification, version 1.0, March 2026. <a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">https://a2a-protocol.org/latest/specification/</a> (summary: <a href="https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients" target="_blank" rel="noopener noreferrer">https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients</a>)</li>
+<li id="ref-6">Model Context Protocol Specification, revision 2026-07-28. <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">https://modelcontextprotocol.io/specification/2026-07-28</a></li>
+<li id="ref-7">S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, 2017. <a href="https://www.rfc-editor.org/rfc/rfc8032" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8032</a></li>
+<li id="ref-8">K. Chalkias, F. Garillot, V. Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research, 2020. <a href="https://eprint.iacr.org/2020/1244" target="_blank" rel="noopener noreferrer">https://eprint.iacr.org/2020/1244</a></li>
+<li id="ref-9">NIST. Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/pubs/fips/204/final</a></li>
+<li id="ref-10">A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://www.rfc-editor.org/rfc/rfc8785" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8785</a></li>
+<li id="ref-11">M. Thomson. Version-Independent Properties of QUIC. RFC 8999, 2021. <a href="https://www.rfc-editor.org/rfc/rfc8999" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8999</a></li>
+<li id="ref-12">The SIMON client API. <code>spec/client.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/client.md" target="_blank" rel="noopener noreferrer">https://github.com/agnt-ai/simon-protocol/blob/main/spec/client.md</a></li>
+<li id="ref-13">SIMON conversations profile. <code>spec/profiles/conversations.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/spec/profiles/conversations.md" target="_blank" rel="noopener noreferrer">https://github.com/agnt-ai/simon-protocol/blob/main/spec/profiles/conversations.md</a></li>
+<li id="ref-14">N. Hardy. The Confused Deputy (or why capabilities might have been invented). ACM SIGOPS Operating Systems Review 22(4), 1988. <a href="https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html" target="_blank" rel="noopener noreferrer">https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html</a></li>
+<li id="ref-15">Domain-based Message Authentication, Reporting, and Conformance (DMARC). RFC 9989, May 2026. <a href="https://www.rfc-editor.org/rfc/rfc9989.html" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9989.html</a></li>
+<li id="ref-16">H. Birge-Lee, Y. Sun, A. Edmundson, J. Rexford, P. Mittal. Bamboozling Certificate Authorities with BGP. USENIX Security, 2018. <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/birge-lee" target="_blank" rel="noopener noreferrer">https://www.usenix.org/conference/usenixsecurity18/presentation/birge-lee</a></li>
+<li id="ref-17">SIMON roadmap. <code>docs/roadmap.md</code>. <a href="https://github.com/agnt-ai/simon-protocol/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">https://github.com/agnt-ai/simon-protocol/blob/main/docs/roadmap.md</a></li>
+<li id="ref-18">S. Kitterman. Sender Policy Framework (SPF). RFC 7208, 2014. <a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc7208</a></li>
+<li id="ref-19">K. Andersen et al. The Authenticated Received Chain (ARC) Protocol. RFC 8617 (Experimental), 2019. <a href="https://www.rfc-editor.org/rfc/rfc8617" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8617</a></li>
+<li id="ref-20">Matrix Specification. <a href="https://spec.matrix.org/latest/" target="_blank" rel="noopener noreferrer">https://spec.matrix.org/latest/</a></li>
+<li id="ref-21">C. Lemmer Webber, J. Tallon et al. ActivityPub. W3C Recommendation, 2018. <a href="https://www.w3.org/TR/activitypub/" target="_blank" rel="noopener noreferrer">https://www.w3.org/TR/activitypub/</a></li>
+<li id="ref-22">AT Protocol specifications. <a href="https://atproto.com/specs/atp" target="_blank" rel="noopener noreferrer">https://atproto.com/specs/atp</a></li>
+<li id="ref-23">Nostr Implementation Possibilities, NIP-01 (basic protocol) and NIP-05 (DNS-based identifiers). <a href="https://github.com/nostr-protocol/nips/blob/master/01.md" target="_blank" rel="noopener noreferrer">https://github.com/nostr-protocol/nips/blob/master/01.md</a> ; <a href="https://github.com/nostr-protocol/nips/blob/master/05.md" target="_blank" rel="noopener noreferrer">https://github.com/nostr-protocol/nips/blob/master/05.md</a></li>
+<li id="ref-24">P. Saint-Andre. Extensible Messaging and Presence Protocol (XMPP): Core. RFC 6120, 2011. <a href="https://www.rfc-editor.org/rfc/rfc6120" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc6120</a></li>
+<li id="ref-25">XEP-0220: Server Dialback. XMPP Standards Foundation. <a href="https://xmpp.org/extensions/xep-0220.html" target="_blank" rel="noopener noreferrer">https://xmpp.org/extensions/xep-0220.html</a></li>
+<li id="ref-26">P. Jones, G. Salgueiro, M. Jones, J. Smarr. WebFinger. RFC 7033, 2013. <a href="https://www.rfc-editor.org/rfc/rfc7033" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc7033</a></li>
+<li id="ref-27">Decentralized Identity Foundation. DIDComm Messaging v2.1. <a href="https://identity.foundation/didcomm-messaging/spec/v2.1/" target="_blank" rel="noopener noreferrer">https://identity.foundation/didcomm-messaging/spec/v2.1/</a></li>
+<li id="ref-28">IETF WIMSE Working Group. WIMSE Architecture, draft-ietf-wimse-arch-08, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/" target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/</a></li>
+<li id="ref-29">SPIFFE: Secure Production Identity Framework for Everyone. <a href="https://github.com/spiffe/spiffe" target="_blank" rel="noopener noreferrer">https://github.com/spiffe/spiffe</a></li>
+<li id="ref-30">R. Barnes et al. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. <a href="https://www.rfc-editor.org/rfc/rfc9420" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9420</a></li>
+<li id="ref-31">IETF MIMI Working Group. MIMI message content, draft-ietf-mimi-content-09, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-mimi-content/" target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/draft-ietf-mimi-content/</a></li>
+<li id="ref-32">IETF KEYTRANS Working Group. Key Transparency Protocol, draft-ietf-keytrans-protocol-05, July 2026. <a href="https://datatracker.ietf.org/doc/draft-ietf-keytrans-protocol/" target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/draft-ietf-keytrans-protocol/</a></li>
+<li id="ref-33">M. S. Melara, A. Blankstein, J. Bonneau, E. W. Felten, M. J. Freedman. CONIKS: Bringing Key Transparency to End Users. USENIX Security, 2015. <a href="https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara" target="_blank" rel="noopener noreferrer">https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara</a></li>
+<li id="ref-34">Bluesky. Kicking off the ATP Working Group at the IETF, April 2026. <a href="https://atproto.com/blog/kicking-off-the-atp-working-group" target="_blank" rel="noopener noreferrer">https://atproto.com/blog/kicking-off-the-atp-working-group</a></li>
+<li id="ref-35">R. Barnes, K. Bhargavan, B. Lipp, C. Wood. Hybrid Public Key Encryption. RFC 9180, 2022. <a href="https://www.rfc-editor.org/rfc/rfc9180" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9180</a></li>
+<li id="ref-36">B. Schwartz, M. Bishop, E. Nygren. Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records). RFC 9460, 2023. <a href="https://www.rfc-editor.org/rfc/rfc9460" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9460</a></li>
+<li id="ref-37">J. Schaad, B. Ramsdell, S. Turner. Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Message Specification. RFC 8551, 2019. <a href="https://www.rfc-editor.org/rfc/rfc8551" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8551</a></li>
+<li id="ref-38">P. Wouters, D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. <a href="https://www.rfc-editor.org/rfc/rfc9580" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9580</a></li>
+<li id="ref-39">A. Backman, J. Richer, M. Sporny. HTTP Message Signatures. RFC 9421, 2024. <a href="https://www.rfc-editor.org/rfc/rfc9421" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9421</a></li>
 </ol>
 
   </article>
 </main>
 <footer>
-  <p>Apache License 2.0. <a href="https://github.com/agnt-ai/simon-protocol">github.com/agnt-ai/simon-protocol</a> &middot; <a href="/">simonprotocol.org</a></p>
+  <p>Apache License 2.0, for the code and the documents. Source: <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">github.com/agnt-ai/simon-protocol</a>. Report a vulnerability: <a href="https://github.com/agnt-ai/simon-protocol/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
 </footer>
 </div>
+<script>(function(){
+  var blocks=document.querySelectorAll('pre');
+  blocks.forEach(function(pre){
+    var wrap=document.createElement('div');wrap.className='codewrap';
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';
+    b.setAttribute('aria-label','Copy code to clipboard');
+    b.addEventListener('click',function(){
+      var c=pre.cloneNode(true);c.querySelectorAll('.p').forEach(function(n){n.remove()});
+      var t=c.textContent.replace(/\n$/,'');
+      function done(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+      function fallback(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+    });
+    wrap.appendChild(b);
+  });
+})();</script>
 </body>
 </html>
