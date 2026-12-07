@@ -2,9 +2,9 @@
 import { Marked } from 'marked'
 
 export const SITE = 'https://simonprotocol.org'
-// One place to change when the protocol repository moves to the simonprotocol org.
-export const REPO = 'https://github.com/agnt-ai/simon-protocol'
-export const RAW = 'https://raw.githubusercontent.com/agnt-ai/simon-protocol/main'
+// The protocol repository (moved from agnt-ai to the simonprotocol org on 2026-12-07). One place to change.
+export const REPO = 'https://github.com/simonprotocol/simon-protocol'
+export const RAW = 'https://raw.githubusercontent.com/simonprotocol/simon-protocol/main'
 export const blob = (p) => `${REPO}/blob/main/${p}`
 export const raw = (p) => `${RAW}/${p}`
 export const OA_NETWORK = 'https://openassistant.us/network'
@@ -35,9 +35,18 @@ export function mark({ n = 6, off = 30, r0 = 13, r1 = 53, sw = 3.4, wing = 14, h
   return `<svg class="${cls}" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" ${label} fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10">${bg || ''}${paths.join('')}</svg>`
 }
 
-// Adds a Copy button to every code block. Progressive enhancement: the page reads the same without it.
+// Adds a Copy button to code blocks marked data-copy (only ones that run as written). Progressive enhancement: the page reads the same without it.
+const MENU_JS = `(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('site-nav');
+  if(!b||!n)return;
+  function set(o){n.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();`
+
 const COPY_JS = `(function(){
-  var blocks=document.querySelectorAll('pre');
+  var blocks=document.querySelectorAll('pre[data-copy]');
   blocks.forEach(function(pre){
     var wrap=document.createElement('div');wrap.className='codewrap';
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
@@ -84,19 +93,21 @@ export function layout({ path, title, description, ogType = 'website', body, mdP
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/style.css">${jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="mark" href="/" aria-label="SIMON home">${mark({ title: null })}</a>
-  <nav aria-label="Primary">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="site-nav" aria-label="Primary">
     ${nav}
   </nav>
 </header>
 ${body}
 </div>
-<script>${COPY_JS}</script>
+<script>${COPY_JS}${MENU_JS}</script>
 </body>
 </html>
 `
@@ -107,7 +118,9 @@ ${body}
 }
 
 export function footer() {
+  const l = (label, href) => `<a href="${href}">${label}</a>`
   return `<footer>
-  <p>Apache License 2.0, for the code and the documents. Source: <a href="${REPO}">${REPO.replace('https://', '')}</a>. Report a vulnerability: <a href="${blob('SECURITY.md')}">SECURITY.md</a>.</p>
+  <p class="foot-links">${[l('GitHub', REPO), l('Issues', `${REPO}/issues`), l('Contributing', blob('CONTRIBUTING.md')), l('Code of Conduct', blob('CODE_OF_CONDUCT.md')), l('Security', blob('SECURITY.md')), l('Changelog', blob('changelog.md')), l('License', blob('license'))].join('')}</p>
+  <p>SIMON is open source under the Apache License 2.0, for the code and the documents.</p>
 </footer>`
 }

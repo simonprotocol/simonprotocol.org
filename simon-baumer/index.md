@@ -12,6 +12,6 @@ A few weeks before he died, Simon changed his LinkedIn profile to say one word.
 
 That is how he would want to be remembered.
 
-He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on [GitHub](https://github.com/agnt-ai/simon-protocol).
+He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on [GitHub](https://github.com/simonprotocol/simon-protocol).
 
 More about Simon, and a photograph of him working on an early version of OpenAssistant in New York in June 2023, is at [openassistant.us/simon](https://openassistant.us/simon).

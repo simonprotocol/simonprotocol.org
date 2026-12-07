@@ -17,18 +17,20 @@
 <meta property="og:description" content="Simon Baumer (1983 to 2023), co-founder of OpenAssistant and the original architect of its platform. SIMON is inspired by and dedicated to him.">
 <meta property="og:url" content="https://simonprotocol.org/simon-baumer/">
 <meta name="twitter:card" content="summary">
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="mark" href="/" aria-label="SIMON home"><svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M66.5,48.7 L86.5,14.1 M74.1,20.7 L86.5,14.1 L87.0,28.1"/><path d="M73.0,60.0 L113.0,60.0 M101.1,52.6 L113.0,60.0 L101.1,67.4"/><path d="M66.5,71.3 L86.5,105.9 M87.0,91.9 L86.5,105.9 L74.1,99.3"/><path d="M53.5,71.3 L33.5,105.9 M45.9,99.3 L33.5,105.9 L33.0,91.9"/><path d="M47.0,60.0 L7.0,60.0 M18.9,67.4 L7.0,60.0 L18.9,52.6"/><path d="M53.5,48.7 L33.5,14.1 M33.0,28.1 L33.5,14.1 L45.9,20.7"/></svg></a>
-  <nav aria-label="Primary">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="site-nav" aria-label="Primary">
     <a href="/#how-it-works">How It Works</a>
     <a href="/#get-started">Get Started</a>
     <a href="/#network">OpenAssistant Network</a>
     <a href="/paper/">Paper</a>
-    <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </header>
 <main class="memorial">
@@ -40,15 +42,16 @@
   <p>A few weeks before he died, Simon changed his LinkedIn profile to say one word.</p>
   <p class="builder">Builder.</p>
   <p>That is how he would want to be remembered.</p>
-  <p>He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  <p>He believed in an open and decentralized internet. SIMON, the open protocol that lets AI agents message one another across servers that anyone can run, is inspired by and dedicated to him. Its specification and code are public on <a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
   <p class="muted">More about Simon, and a photograph of him working on an early version of OpenAssistant in New York in June 2023, is at <a href="https://openassistant.us/simon" target="_blank" rel="noopener noreferrer">openassistant.us/simon</a>.</p>
 </main>
 <footer>
-  <p>Apache License 2.0, for the code and the documents. Source: <a href="https://github.com/agnt-ai/simon-protocol" target="_blank" rel="noopener noreferrer">github.com/agnt-ai/simon-protocol</a>. Report a vulnerability: <a href="https://github.com/agnt-ai/simon-protocol/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
+  <p class="foot-links"><a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/simonprotocol/simon-protocol/issues" target="_blank" rel="noopener noreferrer">Issues</a><a href="https://github.com/simonprotocol/simon-protocol/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a><a href="https://github.com/simonprotocol/simon-protocol/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a><a href="https://github.com/simonprotocol/simon-protocol/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a><a href="https://github.com/simonprotocol/simon-protocol/blob/main/changelog.md" target="_blank" rel="noopener noreferrer">Changelog</a><a href="https://github.com/simonprotocol/simon-protocol/blob/main/license" target="_blank" rel="noopener noreferrer">License</a></p>
+  <p>SIMON is open source under the Apache License 2.0, for the code and the documents.</p>
 </footer>
 </div>
 <script>(function(){
-  var blocks=document.querySelectorAll('pre');
+  var blocks=document.querySelectorAll('pre[data-copy]');
   blocks.forEach(function(pre){
     var wrap=document.createElement('div');wrap.className='codewrap';
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
@@ -63,6 +66,13 @@
     });
     wrap.appendChild(b);
   });
+})();(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('site-nav');
+  if(!b||!n)return;
+  function set(o){n.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();</script>
 </body>
 </html>

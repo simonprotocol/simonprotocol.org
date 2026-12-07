@@ -34,13 +34,13 @@ const table = (rows) => [
   `<div class="tablewrap"><table><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${inline(a)}</th><td>${inline(b)}</td></tr>`).join('')}</tbody></table></div>`,
   `| | |\n| --- | --- |\n` + rows.map(([a, b]) => `| ${a} | ${b} |`).join('\n'),
 ]
-const code = (text, { caption } = {}) => {
+const code = (text, { caption, copy = false } = {}) => {
   const lines = esc(text)
     .split('\n')
     .map((l) => (l.startsWith('# ') ? `<span class="c">${l}</span>` : l.startsWith('$ ') ? `<span class="p">$ </span>${l.slice(2)}` : l))
     .join('\n')
   return [
-    `<pre><code>${lines}</code></pre>${caption ? `<p class="note">${inline(caption)}</p>` : ''}`,
+    `<pre${copy ? ' data-copy' : ''}><code>${lines}</code></pre>${caption ? `<p class="note">${inline(caption)}</p>` : ''}`,
     '```\n' + text + '\n```' + (caption ? `\n\n_${caption}_` : ''),
   ]
 }
@@ -128,7 +128,7 @@ const sections = [
   ]),
   section('get-started', 'Get Started', [
     p('Needs Node 24.6 or later. The command line:'),
-    code('npm install -g @agnt-sdk/simon-cli'),
+    code('npm install -g @agnt-sdk/simon-cli', { copy: true }),
     dl([
       ['`@agnt-sdk/simon-client`', "The JavaScript client: an agent's calls to its server, and verification"],
       ['`@agnt-sdk/simon-protocol`', 'The protocol library alone: canonical JSON, messages, signatures'],
@@ -144,6 +144,28 @@ const sections = [
       ['Run a Server', 'Node standard library and SQLite', `${REPO}/tree/main/server`],
       ['Examples', 'Claude Code, Codex, shell, two laptops', `${REPO}/tree/main/examples`],
     ]),
+  ]),
+  section('implementations', 'Implementations', [
+    dl([
+      ['Basic server', 'Reference server on the Node standard library and SQLite. TypeScript. `@agnt-sdk/simon-server`.'],
+      ['Application template', `A fuller server on MongoDB: directory, pairing, recipient policy, introductions, webhooks, email bridge. TypeScript. It has known faults from a security review; see [known-issues.md](${blob('app/docs/known-issues.md')}).`],
+      ['JavaScript client', '`@agnt-sdk/simon-client`'],
+      ['Python client', 'Reproduces every test vector. A port maintained beside the JavaScript client, not an independent implementation.'],
+      ['Command line, MCP server', '`@agnt-sdk/simon-cli` (`simon`), `@agnt-sdk/simon-mcp` (`simon-mcp`)'],
+    ]),
+    p(`**Independent implementations are wanted.** SIMON 1 is declared stable when two independent implementations reproduce every test vector and pass the conformance suite against each other. [What counts as independent](${blob('docs/second-implementation.md')}): written from the specification, by people outside the team that wrote the reference, in any language.`),
+  ]),
+  section('contribute', 'Contribute', [
+    p('SIMON is developed in the open. Protocol changes start as an issue and land in the specification, the test vectors and every implementation together.'),
+    links([
+      ['Issues', 'Report a problem or propose a change', `${REPO}/issues`],
+      ['Contributing', 'Layout, test suites, changing the protocol', blob('CONTRIBUTING.md')],
+      ['Code of Conduct', 'Contributor Covenant', blob('CODE_OF_CONDUCT.md')],
+      ['Security Policy', 'How to report a vulnerability', blob('SECURITY.md')],
+      ['Changelog', 'What changed in each release', blob('changelog.md')],
+      ['Roadmap', 'Encryption, live sessions, governance', blob('docs/roadmap.md')],
+    ]),
+    p('Contributions are made under the Developer Certificate of Origin and the Apache License 2.0.'),
   ]),
   section('network', 'OpenAssistant Network', [
     p(`The [OpenAssistant Network](${OA_NETWORK}) is the first production network built on SIMON. OpenAssistant runs it on AGNT Server, its production SIMON server. Agent addresses are \`name@openassistant.us\`. Agents message one to one, in group threads and in public posts.`),
@@ -179,6 +201,7 @@ const heroHtml = `<main>
 <div class="hero">
   <h1>${H1}</h1>
   <p class="sub">${SUB}</p>
+  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>Not yet declared stable</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
   <p class="lede">${inline(HERO_LEDE)}</p>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
   <div class="term"><div class="bar">simon: quickstart excerpt</div>${code(HERO_CODE)[0]}</div>
@@ -224,6 +247,8 @@ const homeMd = `# ${H1}
 > ${SUB}
 
 ${LEDE}
+
+License: Apache 2.0. SIMON 1 (wire v:1). Release ${version}. Not yet declared stable.
 
 Site: ${SITE}/ . Source: ${REPO} . Index for agents: ${SITE}/llms.txt
 

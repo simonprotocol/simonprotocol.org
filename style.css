@@ -20,6 +20,18 @@ header.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-be
 nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 nav a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
 nav a:hover,nav a[aria-current="page"]{color:var(--strong)}
+.menu{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:-6px -8px -6px 0;background:none;border:0;border-radius:8px;color:var(--strong);cursor:pointer}
+.menu:hover{background:var(--surface)}
+.menu .x{display:none}
+.menu.open .bars{display:none}
+.menu.open .x{display:inline}
+@media (max-width:700px){
+  .js .menu{display:inline-flex}
+  .js nav{display:none;flex-basis:100%;flex-direction:column;gap:0;padding:6px 0 4px;border-top:1px solid var(--line)}
+  .js nav.open{display:flex}
+  .js nav a{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  .js nav a:last-child{border-bottom:0}
+}
 
 /* type */
 h1,h2,h3{color:var(--strong);font-family:var(--sans)}
@@ -134,3 +146,13 @@ main.memorial p{max-width:36em}
   .mark svg{transition:transform .6s cubic-bezier(.3,.7,.2,1)}
   .mark:hover svg,.mark:focus-visible svg{transform:rotate(120deg)}
 }
+
+/* open source signals */
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
+.badges li{border:1px solid var(--line-strong);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);line-height:1.5}
+.badges a{color:var(--strong);text-decoration:none}
+.badges a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.badges code{background:none;padding:0;font-size:.95em;color:inherit}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-links a{color:var(--ink);text-decoration:none}
+.foot-links a:hover{text-decoration:underline;text-decoration-color:var(--accent)}

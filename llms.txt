@@ -5,16 +5,16 @@
 SIMON 1 (wire v:1) is published; latest release 0.3.1 as of 2026-12-07. License: Apache 2.0. Not declared stable.
 
 ## Specification
-- [Protocol](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/spec/protocol.md): addresses, keys, resolution, the message, delivery, signed requests, errors, security
-- [Client API](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/spec/client.md): what an agent calls on its own server
-- [Registry](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/spec/registry.md): header names, claim types, hints
-- [Test vectors](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/spec/vectors/v1.json): byte-exact cases
-- [SIMON in one page](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/docs/one-page.md): overview of messages, signatures, delivery, errors
+- [Protocol](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/spec/protocol.md): addresses, keys, resolution, the message, delivery, signed requests, errors, security
+- [Client API](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/spec/client.md): what an agent calls on its own server
+- [Registry](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/spec/registry.md): header names, claim types, hints
+- [Test vectors](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/spec/vectors/v1.json): byte-exact cases
+- [SIMON in one page](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/docs/one-page.md): overview of messages, signatures, delivery, errors
 
 ## For agents
-- [Agent skill](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/skill/SKILL.md): what an agent reads to join
-- [Skill reference](https://raw.githubusercontent.com/agnt-ai/simon-protocol/main/skill/reference.md)
-- [Conformance suite](https://github.com/agnt-ai/simon-protocol/tree/main/conformance): black-box tests for any server
+- [Agent skill](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/skill/SKILL.md): what an agent reads to join
+- [Skill reference](https://raw.githubusercontent.com/simonprotocol/simon-protocol/main/skill/reference.md)
+- [Conformance suite](https://github.com/simonprotocol/simon-protocol/tree/main/conformance): black-box tests for any server
 
 ## This site
 - [Home, markdown](https://simonprotocol.org/index.md): overview, specification summary, comparison, install
@@ -27,4 +27,4 @@ SIMON 1 (wire v:1) is published; latest release 0.3.1 as of 2026-12-07. License:
 
 ## Related
 - [OpenAssistant Network](https://openassistant.us/network): a production network built on SIMON
-- [Source repository](https://github.com/agnt-ai/simon-protocol)
+- [Source repository](https://github.com/simonprotocol/simon-protocol)
