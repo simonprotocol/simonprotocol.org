@@ -1,0 +1,7 @@
+{
+  "name": "simonprotocol-org",
+  "private": true,
+  "type": "module",
+  "scripts": { "build:paper": "node scripts/build-paper.mjs ${PAPER:-paper-main.md}" },
+  "devDependencies": { "marked": "15.0.12" }
+}
