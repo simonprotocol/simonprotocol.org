@@ -57,7 +57,7 @@ const COPY_JS = `(function(){
 export const NAV = [
   ['How It Works', '/#how-it-works'],
   ['Get Started', '/#get-started'],
-  ['Network', '/#network'],
+  ['OpenAssistant Network', '/#network'],
   ['Paper', '/paper/'],
   ['GitHub', REPO],
 ]
