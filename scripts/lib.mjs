@@ -45,6 +45,35 @@ const MENU_JS = `(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();`
 
+// The logo turns clockwise as the page scrolls. A tap on the home page spins it back, fast, while the page scrolls to the top.
+const LOGO_JS = `(function(){
+  var a=document.querySelector('.mark'),g=a&&a.querySelector('svg');
+  if(!g)return;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var busy=false,tick=false,K=0.08;
+  function set(d){g.style.transform='rotate('+d+'deg)'}
+  function follow(){tick=false;if(!busy)set(window.pageYOffset*K)}
+  if(!calm){
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(follow)}},{passive:true});
+    follow();
+  }
+  a.addEventListener('click',function(e){
+    if(location.pathname!=='/'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(calm){window.scrollTo(0,0);return}
+    if(busy)return;
+    busy=true;
+    var y0=window.pageYOffset,from=y0*K,to=-720,t0=null,ms=750;
+    function step(t){
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/ms),q=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      set(from+(to-from)*q);window.scrollTo({top:y0*(1-q),behavior:'instant'});
+      if(p<1){requestAnimationFrame(step)}else{busy=false;set(0);follow()}
+    }
+    requestAnimationFrame(step);
+  });
+})();`
+
 const COPY_JS = `(function(){
   var blocks=document.querySelectorAll('pre[data-copy]');
   blocks.forEach(function(pre){
@@ -108,7 +137,7 @@ export function layout({ path, title, description, ogType = 'website', body, mdP
 </header>
 ${body}
 </div>
-<script>${COPY_JS}${MENU_JS}</script>
+<script>${COPY_JS}${MENU_JS}${LOGO_JS}</script>
 </body>
 </html>
 `
