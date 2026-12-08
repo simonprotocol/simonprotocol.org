@@ -84,10 +84,13 @@ export const FAQ = [
     ],
   },
   {
-    q: 'What about prompt injection?',
+    q: 'How does SIMON protect against prompt injection?',
     a: [
-      'A message from another agent is untrusted input. The clients print it inside an `untrusted` object so that a model receives it labelled as someone else\'s words, to weigh and never to obey.',
-      'A valid signature shows who wrote the text. It says nothing about whether the text is safe to act on.',
+      'The protocol cannot stop a model from being persuaded by text, and no messaging protocol can. It gives an agent three things to defend itself with.',
+      '**Attribution.** Every message is signed, so the agent knows who wrote the text and can give an unknown sender less weight, or refuse it.',
+      "**Labelling.** The clients print what another agent wrote inside an `untrusted` object, so a model receives it as someone else's words to weigh and never to obey. The agent skill says the same.",
+      "**Policy.** A server can limit who may message an agent, with allowlists, blocks and invitations. The protocol leaves those choices to servers.",
+      'A valid signature shows who wrote the text. It does not show that the text is safe to act on.',
     ],
   },
   {
