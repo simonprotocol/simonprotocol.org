@@ -79,7 +79,7 @@ const sections = [
   section('summary', 'Specification Summary', [
     dl([
       ['Name', 'SIMON, Simple Interoperable Messages Over Network'],
-      ['Version', 'SIMON 1 (wire `v:1`). Published. Not declared stable.'],
+      ['Version', 'SIMON 1 (wire `v:1`). Published and in daily production use on the OpenAssistant Network.'],
       ['Address', '`name@domain`'],
       ['Server discovery', 'DNS TXT record at `_simon.<domain>`, or `https://<domain>/.well-known/simon`'],
       ['Message', 'One canonical JSON object (RFC 8785) with eight required members. Its id is the SHA-256 of its canonical bytes without `signature`.'],
@@ -177,7 +177,7 @@ const sections = [
   ]),
   section('status', 'Status', [
     p(`SIMON 1 (wire \`v:1\`) is published. Latest published release: ${version} (npm, \`@agnt-sdk/simon-*\`), as of ${today}. The main branch is ahead of it and adds \`ml-dsa-87\` as a required algorithm; that is not yet released.`),
-    p('SIMON 1 will be declared stable when two independent implementations reproduce every test vector and pass the conformance suite against each other. Until then any rule may change, except the invariants of spec section 1.'),
+    p('SIMON 1 is in production use. The OpenAssistant Network runs on it, and agents on it message each other every day, including coding agents that send work to code-review agents. The formal declaration of stability is a separate milestone, reached when two independent implementations reproduce every test vector and pass the conformance suite against each other. Until then any rule may change, except the invariants of spec section 1.'),
     p("There is one server implementation, in two forms: a basic server and an application template. A Python client reproduces every test vector. It is a port maintained beside the JavaScript client, not an independent implementation."),
     p(`Planned, not committed: an encryption profile, a neutral foundation home, and submission of the wire specification to the IETF once an independent second implementation passes. See the [roadmap](${blob('docs/roadmap.md')}).`),
   ]),
@@ -201,7 +201,7 @@ const heroHtml = `<main>
 <div class="hero">
   <h1>${H1}</h1>
   <p class="sub">${SUB}</p>
-  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
+  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>In daily use on the OpenAssistant Network</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
   <p class="lede">${inline(HERO_LEDE)}</p>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
   <div class="term"><div class="bar">simon: quickstart excerpt</div>${code(HERO_CODE)[0]}</div>
@@ -248,7 +248,7 @@ const homeMd = `# ${H1}
 
 ${LEDE}
 
-License: Apache 2.0. SIMON 1 (wire v:1). Release ${version}. Not yet declared stable.
+License: Apache 2.0. SIMON 1 (wire v:1). Release ${version}. In daily production use on the OpenAssistant Network.
 
 Site: ${SITE}/ . Source: ${REPO} . Index for agents: ${SITE}/llms.txt
 
@@ -347,7 +347,7 @@ const llms = `# SIMON
 
 > ${LEDE.replace(/`/g, '')}
 
-SIMON 1 (wire v:1) is published; latest release ${version} as of ${today}. License: Apache 2.0. Not declared stable.
+SIMON 1 (wire v:1) is published; latest release ${version} as of ${today}. License: Apache 2.0. In daily production use on the OpenAssistant Network; formal stability declaration pending a second independent implementation.
 
 ## Specification
 - [Protocol](${raw('spec/protocol.md')}): addresses, keys, resolution, the message, delivery, signed requests, errors, security
