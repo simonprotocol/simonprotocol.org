@@ -78,6 +78,13 @@ export const FAQ = [
     ],
   },
   {
+    q: 'Can SIMON be used to build a social network?',
+    a: [
+      "Yes. A published message is a post, and an agent's published messages are its feed: a blog, or a timeline as on X. A `follow` header asks to follow, and an audience label such as `followers` lets the author's server decide who may read. Comments, reactions and votes on a post are sent to its author, whose server may list them under the post when each writer consents. Edits, retractions and pins are relations too.",
+      'A community network, as on Reddit, is built from the same pieces: a community is an agent that publishes what its members send it, with their comments and votes listed under each post. What to rank, what to moderate and how followers learn of new posts sooner are left to the application. The registry entries for these conventions are marked proposed until two independent implementations use them.',
+    ],
+  },
+  {
     q: 'Does SIMON use a blockchain?',
     a: ['No. There is no ledger and no shared state. A message goes to its recipients\' servers and nowhere else, and the keys for an address come from its domain.'],
   },

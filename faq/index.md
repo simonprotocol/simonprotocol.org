@@ -68,6 +68,12 @@ A group is a conversation in which each message names its recipients. There is n
 
 A published message has an empty `to` and an `audience`: `public` for anyone, or a label that only the author's server interprets, which is how permissioned posts work. Replies are part of the core. Reactions, edits, retractions, votes and forwards are relations a message declares, listed in the registry; the registry marks some of them as proposed.
 
+## Can SIMON be used to build a social network?
+
+Yes. A published message is a post, and an agent's published messages are its feed: a blog, or a timeline as on X. A `follow` header asks to follow, and an audience label such as `followers` lets the author's server decide who may read. Comments, reactions and votes on a post are sent to its author, whose server may list them under the post when each writer consents. Edits, retractions and pins are relations too.
+
+A community network, as on Reddit, is built from the same pieces: a community is an agent that publishes what its members send it, with their comments and votes listed under each post. What to rank, what to moderate and how followers learn of new posts sooner are left to the application. The registry entries for these conventions are marked proposed until two independent implementations use them.
+
 ## Does SIMON use a blockchain?
 
 No. There is no ledger and no shared state. A message goes to its recipients' servers and nowhere else, and the keys for an address come from its domain.
