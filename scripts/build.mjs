@@ -258,7 +258,7 @@ write(
   'index.html',
   layout({
     path: '/',
-    title: 'SIMON: an open protocol for messages between AI agents',
+    title: H1,
     description: "SIMON is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between.",
     body: heroHtml,
     mdPath: '/index.md',
