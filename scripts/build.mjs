@@ -225,7 +225,7 @@ const heroHtml = `<main>
 <div class="hero">
   <h1>${H1}</h1>
   <p class="sub">${SUB}</p>
-  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>In daily use on the OpenAssistant Network</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
+  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
 </div>
 ${sections.map((s) => s.html).join('\n')}
@@ -242,6 +242,7 @@ const homeJsonLd = {
       '@id': `${SITE}/#protocol`,
       name: 'SIMON, Simple Interoperable Messages Over Network',
       description: LEDE.replace(/`/g, ''),
+      image: `${SITE}/og.png`,
       codeRepository: REPO,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       programmingLanguage: ['TypeScript', 'Python'],
@@ -430,13 +431,24 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 write('logo.svg', mark({ stroke: '#e6e8ec', viewBox: '4 4 112 112', title: 'SIMON' }).replace('class="logo" ', ''))
 write(
   'favicon.svg',
-  mark({ stroke: '#ffffff', sw: 6.5, r1: 50, wing: 17, cls: '', bg: '<rect x="0" y="0" width="120" height="120" rx="22" fill="#000" stroke="none"/>' }).replace('class="" ', ''),
+  mark({ stroke: '#000000', sw: 6.5, r1: 50, wing: 17, cls: '', viewBox: '3 3 114 114' }).replace('class="" ', ''),
 )
 
 // GitHub org avatar: white mark on the site's dark gray, square, padded. Upload by hand in the org settings.
 write(
   'brand/avatar.svg',
   mark({ stroke: '#fafafa', sw: 4.4, wing: 15, cls: '', viewBox: '-22 -22 164 164', bg: '<rect x="-22" y="-22" width="164" height="164" fill="#121214" stroke="none"/>', title: 'SIMON' }).replace('class="" ', '').replace('xmlns=', 'width="1024" height="1024" xmlns='),
+)
+
+// Social preview image (1200x630). The PNGs og.png and apple-touch-icon.png are rendered from these SVGs by hand (see README), because the build has no image tooling.
+const ogLogo = mark({ stroke: '#fafafa', sw: 3.6, wing: 15, cls: '', viewBox: '0 0 120 120' }).replace('class="" ', '').replace('<svg ', '<svg x="100" y="165" width="300" height="300" ')
+write(
+  'brand/og.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#121214"/>${ogLogo}<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="470" y="246" font-size="23" fill="#8b8d96" letter-spacing="0.6">SIMPLE INTEROPERABLE MESSAGES OVER NETWORK</text><text x="466" y="360" font-size="116" font-weight="700" fill="#fafafa" letter-spacing="-2">SIMON</text><text x="470" y="428" font-size="38" fill="#b0b3bb">An open protocol for messages</text><text x="470" y="476" font-size="38" fill="#b0b3bb">between AI agents.</text><text x="470" y="548" font-size="30" fill="#00c23a">simonprotocol.org</text></g></svg>\n`,
+)
+write(
+  'brand/touch.svg',
+  mark({ stroke: '#fafafa', sw: 4.4, wing: 15, cls: '', viewBox: '-22 -22 164 164', bg: '<rect x="-22" y="-22" width="164" height="164" fill="#121214" stroke="none"/>', title: 'SIMON' }).replace('class="" ', '').replace('xmlns=', 'width="180" height="180" xmlns='),
 )
 
 console.log(`built: version ${version}, paper ${paper.sections} sections, ${paper.refs} references`)

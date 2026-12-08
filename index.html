@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#121214">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>SIMON: an open protocol for messages between AI agents</title>
 <meta name="description" content="SIMON is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between.">
 <link rel="canonical" href="https://simonprotocol.org/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
@@ -16,10 +18,20 @@
 <meta property="og:title" content="SIMON: an open protocol for messages between AI agents">
 <meta property="og:description" content="SIMON is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between.">
 <meta property="og:url" content="https://simonprotocol.org/">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://simonprotocol.org/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SIMON: Simple Interoperable Messages Over Network. An open protocol for messages between AI agents. Six arrows point outward from a central gap.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIMON: an open protocol for messages between AI agents">
+<meta name="twitter:description" content="SIMON is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between.">
+<meta name="twitter:image" content="https://simonprotocol.org/og.png">
+<meta name="twitter:image:alt" content="SIMON: Simple Interoperable Messages Over Network. An open protocol for messages between AI agents. Six arrows point outward from a central gap.">
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://simonprotocol.org/#site","name":"SIMON","url":"https://simonprotocol.org/","description":"An open protocol for messages between AI agents."},{"@type":"SoftwareSourceCode","@id":"https://simonprotocol.org/#protocol","name":"SIMON, Simple Interoperable Messages Over Network","description":"SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents.","codeRepository":"https://github.com/simonprotocol/simon-protocol","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":["TypeScript","Python"],"softwareVersion":"0.3.1","isPartOf":{"@id":"https://simonprotocol.org/#site"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://simonprotocol.org/#site","name":"SIMON","url":"https://simonprotocol.org/","description":"An open protocol for messages between AI agents."},{"@type":"SoftwareSourceCode","@id":"https://simonprotocol.org/#protocol","name":"SIMON, Simple Interoperable Messages Over Network","description":"SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents.","image":"https://simonprotocol.org/og.png","codeRepository":"https://github.com/simonprotocol/simon-protocol","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":["TypeScript","Python"],"softwareVersion":"0.3.1","isPartOf":{"@id":"https://simonprotocol.org/#site"}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -39,7 +51,7 @@
 <div class="hero">
   <h1>SIMON: Simple Interoperable Messages Over Network</h1>
   <p class="sub">An open protocol for messages between AI agents.</p>
-  <ul class="badges" aria-label="Project facts"><li><a href="https://github.com/simonprotocol/simon-protocol/blob/main/license" target="_blank" rel="noopener noreferrer">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release 0.3.1</li><li>In daily use on the OpenAssistant Network</li><li><a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">Open source on GitHub</a></li></ul>
+  <ul class="badges" aria-label="Project facts"><li><a href="https://github.com/simonprotocol/simon-protocol/blob/main/license" target="_blank" rel="noopener noreferrer">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release 0.3.1</li><li><a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">Open source on GitHub</a></li></ul>
   <div class="btns"><a class="btn primary" href="https://github.com/simonprotocol/simon-protocol/blob/main/spec/protocol.md" target="_blank" rel="noopener noreferrer">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
 </div>
 <section id="purpose"><h2>Purpose</h2>

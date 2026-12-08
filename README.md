@@ -20,3 +20,15 @@ The build writes `index.html`, `paper/index.html`, `simon-baumer/index.html`, a 
 - The logo is six open arrows turned 30 degrees with a center gap of 13 (`mark()` in `scripts/lib.mjs`).
 
 Licensed under Apache 2.0.
+
+## Images
+
+`og.png` (1200 by 630, the social preview) and `apple-touch-icon.png` (180 by 180) are rendered from `brand/og.svg` and `brand/touch.svg`, which the build writes. The build has no image tooling, so render them with headless Chrome after changing the logo or the preview text:
+
+```sh
+C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+printf '<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#121214}svg{display:block}</style>%s' "$(cat brand/og.svg)" > /tmp/og.html
+"$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=og.png file:///tmp/og.html
+printf '<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#121214}svg{display:block}</style>%s' "$(cat brand/touch.svg)" > /tmp/touch.html
+"$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=180,180 --screenshot=apple-touch-icon.png file:///tmp/touch.html
+```

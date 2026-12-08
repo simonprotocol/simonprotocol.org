@@ -93,6 +93,8 @@ const COPY_JS = `(function(){
   });
 })();`
 
+export const OG_ALT = 'SIMON: Simple Interoperable Messages Over Network. An open protocol for messages between AI agents. Six arrows point outward from a central gap.'
+
 export const NAV = [
   ['How It Works', '/#how-it-works'],
   ['Get Started', '/#get-started'],
@@ -111,11 +113,13 @@ export function layout({ path, title, description, ogType = 'website', body, mdP
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#121214">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="${mdPath}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:type" content="${ogType}">
@@ -123,7 +127,17 @@ export function layout({ path, title, description, ogType = 'website', body, mdP
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(OG_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}/og.png">
+<meta name="twitter:image:alt" content="${esc(OG_ALT)}">
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/style.css">${jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
