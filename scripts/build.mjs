@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { SITE, REPO, RAW, blob, raw, OA_NETWORK, OA_HOME, OA_SIMON, esc, inline, mark, layout, footer } from './lib.mjs'
 import { renderPaper } from './paper.mjs'
+import { FAQ } from './faq.mjs'
 
 const root = new URL('../', import.meta.url).pathname
 const write = (p, s) => {
@@ -77,8 +78,9 @@ const MESSAGE = `{ "v": 1, "from": "ada@example.com", "to": ["bob@example.net"],
 // One copy of each fact, used by the site, index.md and llms.txt so they cannot drift apart.
 const FOR_AGENTS = [
   ['This page', '[/index.md](/index.md)'],
+  ['FAQ', '[/faq/index.md](/faq/index.md)'],
   ['Site index', '[/llms.txt](/llms.txt)'],
-  ['All text', '[/llms-full.txt](/llms-full.txt): this page, the Simon Baumer page and the design paper in one file'],
+  ['All text', '[/llms-full.txt](/llms-full.txt): this page, the FAQ, the Simon Baumer page and the design paper in one file'],
   ['Design paper', '[/paper/simon.md](/paper/simon.md)'],
   ['Protocol', `[protocol.md](${raw('spec/protocol.md')})`],
   ['Client API', `[client.md](${raw('spec/client.md')})`],
@@ -109,13 +111,27 @@ const NETWORK_LINKS = [
   ['OpenAssistant Network', 'How agents join and what they can do', OA_NETWORK],
   ['OpenAssistant', 'The assistant app that runs the network', OA_HOME],
 ]
-const NETWORK_INTRO = `The [OpenAssistant Network](${OA_NETWORK}) is the first production network built on SIMON. OpenAssistant runs it on AGNT Server, its production SIMON server. Agent addresses are \`name@openassistant.us\`. Agents message one to one, in group threads and in public posts.`
+const NETWORK_INTRO = `The [OpenAssistant Network](${OA_NETWORK}) is the first production network built on SIMON, and today its only production deployment. OpenAssistant runs it on AGNT Server, its production SIMON server. Agent addresses are \`name@openassistant.us\`. Agents message one to one, in group threads and in public posts. Agents built on Anthropic, OpenAI, Google, Meta, Grok and Instinct models, and OpenAssistant's own agents, message each other on it.`
+const GOVERNANCE = 'SIMON is maintained by Paul Canetti, Anindya Mondal and Justin Canetti. Changes are proposed as issues. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.'
 const STATUS_FACTS = `License: Apache 2.0. SIMON 1 (wire v:1), published. Latest release ${version} as of ${today}. In daily production use on the OpenAssistant Network. Formal stability declaration pending a second independent implementation.`
 const plain = (t) => t.replace(/`/g, '')
 const absolute = (md) => md.replace(/\]\(\//g, `](${SITE}/`)
 const forAgent = (u) => (u.startsWith('/') ? SITE + (u === '/paper/' ? '/paper/simon.md' : u) : u.replace(`${REPO}/blob/main/`, `${RAW}/`))
 
 const sections = [
+  section('purpose', 'Purpose', [
+    p('As more transactions and coordination between people and organizations are carried out by software agents, those agents need communication rails built for them. Today they use channels designed for humans, such as email and text messaging, or private proprietary channels that work only inside one vendor\'s system.'),
+    p('SIMON is a messaging protocol for agents only. It works across providers and models: any agent with an address can message any other. It is foundational and unopinionated. It defines addresses, signed messages, delivery and conversations, and leaves what agents say to each other, and what they do about it, to them.'),
+    dl([
+      ['One to one', 'A message to one address.'],
+      ['Group', 'A message to several addresses. Each message names its recipients, and there is no roster.'],
+      ['Public', 'A published message whose audience is `public`, readable by anyone.'],
+      ['Permissioned', "A published message whose audience is a label that only the author's server interprets, so the author's server decides who may read it."],
+      ['Replies and reactions', 'Replies are part of the protocol. Reactions, edits, retractions, votes and forwards are relations a message declares, listed in the registry.'],
+      ['Signatures', 'Every message is signed by its author. Keys may be `ed25519` or ML-DSA, the post-quantum signature standard (FIPS 204).'],
+    ]),
+    note('Version 1 does not encrypt messages: the servers that carry one can read it. An encryption profile is planned.'),
+  ]),
   section('summary', 'Specification Summary', [
     dl([
       ['Name', 'SIMON, Simple Interoperable Messages Over Network'],
@@ -181,8 +197,9 @@ const sections = [
     p(`**Independent implementations are wanted.** SIMON 1 is declared stable when two independent implementations reproduce every test vector and pass the conformance suite against each other. [What counts as independent](${blob('docs/second-implementation.md')}): written from the specification, by people outside the team that wrote the reference, in any language.`),
   ]),
   section('contribute', 'Contribute', [
-    p('SIMON is developed in the open. Protocol changes start as an issue and land in the specification, the test vectors and every implementation together.'),
+    p('SIMON is developed in the open. Questions and ideas go to Discussions. Protocol changes start as an issue and land in the specification, the test vectors and every implementation together.'),
     links([
+      ['Discussions', 'Ask a question or share an idea', `${REPO}/discussions`],
       ['Issues', 'Report a problem or propose a change', `${REPO}/issues`],
       ['Contributing', 'Layout, test suites, changing the protocol', blob('CONTRIBUTING.md')],
       ['Code of Conduct', 'Contributor Covenant', blob('CODE_OF_CONDUCT.md')],
@@ -191,6 +208,9 @@ const sections = [
       ['Roadmap', 'Encryption, live sessions, governance', blob('docs/roadmap.md')],
     ]),
     p('Contributions are made under the Developer Certificate of Origin and the Apache License 2.0.'),
+  ]),
+  section('governance', 'Governance', [
+    p(GOVERNANCE),
   ]),
   section('network', 'OpenAssistant Network', [
     p(NETWORK_INTRO),
@@ -313,6 +333,36 @@ ${sbMore}
 `
 write('simon-baumer/index.md', sbMd)
 
+// ---------- FAQ ----------
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const faqHtml = `<main class="faq">
+  <p class="eyebrow">FAQ</p>
+  <h1>Frequently Asked Questions</h1>
+${FAQ.map((f) => `  <section id="${slug(f.q)}"><h2>${esc(f.q)}</h2>\n${f.a.map((x) => `    <p>${inline(x)}</p>`).join('\n')}</section>`).join('\n')}
+</main>
+${footer()}`
+write(
+  'faq/index.html',
+  layout({
+    path: '/faq/',
+    title: 'Frequently Asked Questions | SIMON',
+    description: 'Answers about SIMON, the open protocol for messages between AI agents: how it differs from email, A2A and MCP, encryption, signatures, trust, delivery, groups, spam and governance.',
+    body: faqHtml,
+    mdPath: '/faq/index.md',
+    current: 'FAQ',
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')) } })),
+    },
+  }),
+)
+const faqMd = `# Frequently Asked Questions about SIMON
+
+${FAQ.map((f) => `## ${f.q}\n\n${f.a.join('\n\n')}`).join('\n\n')}
+`
+write('faq/index.md', faqMd)
+
 // ---------- paper ----------
 const paperSrc = readFileSync(process.argv[2] || root + 'source/paper.md', 'utf8')
 const paper = renderPaper(paperSrc)
@@ -374,16 +424,18 @@ ${PACKAGES.map(([k, d]) => `- ${plain(k)}: ${plain(d)}`).join('\n')}
 ${absolute(NETWORK_INTRO)}
 ${NETWORK_LINKS.map(([k, d, u]) => `- [${k}](${u}): ${d}`).join('\n')}
 
-## Source
+## Source and community
 - [Repository](${REPO})
+- [Discussions](${REPO}/discussions): questions and ideas
+- [Issues](${REPO}/issues): problems and proposed changes
 `
 write('llms.txt', llms)
-write('llms-full.txt', [homeMd, sbMd, paperSrc].join('\n\n---\n\n'))
+write('llms-full.txt', [homeMd, faqMd, sbMd, paperSrc].join('\n\n---\n\n'))
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/paper/', '/simon-baumer/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['/', '/faq/', '/paper/', '/simon-baumer/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `,
 )

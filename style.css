@@ -156,3 +156,10 @@ main.memorial p{max-width:36em}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
 .foot-links a{color:var(--ink);text-decoration:none}
 .foot-links a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+
+/* faq */
+main.faq{padding:48px 0 24px}
+main.faq h1{margin-bottom:8px}
+.faq section{padding:26px 0}
+.faq h2{font-size:19px;line-height:1.35;margin-bottom:10px}
+.faq p{max-width:44em}

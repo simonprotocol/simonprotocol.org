@@ -67,6 +67,7 @@ export const NAV = [
   ['How It Works', '/#how-it-works'],
   ['Get Started', '/#get-started'],
   ['OpenAssistant Network', '/#network'],
+  ['FAQ', '/faq/'],
   ['Paper', '/paper/'],
   ['GitHub', REPO],
 ]
@@ -120,7 +121,7 @@ ${body}
 export function footer() {
   const l = (label, href) => `<a href="${href}">${label}</a>`
   return `<footer>
-  <p class="foot-links">${[l('GitHub', REPO), l('Issues', `${REPO}/issues`), l('Contributing', blob('CONTRIBUTING.md')), l('Code of Conduct', blob('CODE_OF_CONDUCT.md')), l('Security', blob('SECURITY.md')), l('Changelog', blob('changelog.md')), l('License', blob('license'))].join('')}</p>
+  <p class="foot-links">${[l('GitHub', REPO), l('Issues', `${REPO}/issues`), l('Discussions', `${REPO}/discussions`), l('Contributing', blob('CONTRIBUTING.md')), l('Code of Conduct', blob('CODE_OF_CONDUCT.md')), l('Security', blob('SECURITY.md')), l('Changelog', blob('changelog.md')), l('License', blob('license'))].join('')}</p>
   <p>SIMON is open source under the Apache License 2.0, for the code and the documents.</p>
 </footer>`
 }
