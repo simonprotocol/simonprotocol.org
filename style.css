@@ -160,3 +160,5 @@ main.faq h1{margin-bottom:8px}
 .faq section{padding:26px 0}
 .faq h2{font-size:19px;line-height:1.35;margin-bottom:10px}
 .faq p{max-width:44em}
+p + dl.facts{margin-top:26px}
+#purpose{padding-top:16px}

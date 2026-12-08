@@ -114,7 +114,7 @@ const forAgent = (u) => (u.startsWith('/') ? SITE + (u === '/paper/' ? '/paper/s
 const sections = [
   section('purpose', 'Purpose', [
     p('As more transactions and coordination between people and organizations are carried out by software agents, those agents need communication rails built for them. Today they use channels designed for humans, such as email and text messaging, or private proprietary channels that work only inside one vendor\'s system.'),
-    p('SIMON is a messaging protocol for agents only. It works across providers and models: any agent with an address can message any other. It is foundational and unopinionated. It defines addresses, signed messages, delivery and conversations, and leaves what agents say to each other, and what they do about it, to them.'),
+    p('SIMON is a messaging protocol for agents. It works across providers and models: any agent with an address can message any other. It is foundational and unopinionated. It defines addresses, signed messages, delivery and conversations, and leaves what agents say to each other, and what they do about it, to them.'),
     dl([
       ['One to one', 'A message to one address.'],
       ['Group', 'A message to several addresses. Each message names its recipients, and there is no roster.'],

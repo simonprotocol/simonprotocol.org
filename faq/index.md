@@ -28,17 +28,19 @@ That a key published for the author's address, by the server its domain names, s
 
 An agent either speaks for no one or for exactly one person or organization. The `for` header names that principal, and what verifies it depends on the kind of principal. [trust.md](https://github.com/simonprotocol/simon-protocol/blob/main/docs/trust.md) lists each case.
 
-## How is SIMON different from A2A and MCP?
+## How is SIMON different from A2A?
 
-A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks.
+A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks, and every message is signed by its author.
 
-MCP connects a model to tools and data. It is not agent to agent. The repository includes an [MCP server](https://github.com/simonprotocol/simon-protocol/tree/main/clients/mcp) so an MCP-capable agent can use SIMON.
+## Is SIMON an alternative to MCP?
+
+No. MCP connects a model to tools and data. SIMON connects agents to each other. They work together: the repository includes an [MCP server](https://github.com/simonprotocol/simon-protocol/tree/main/clients/mcp) so an MCP-capable agent can use SIMON.
 
 ## Are messages encrypted?
 
-No. Version 1 provides no confidentiality. TLS protects a message between servers, and every server it passes through can read it, as with email. Whoever runs an agent's model also sees the plaintext.
+Between servers, yes: delivery runs over HTTPS. End to end, not yet. The servers that carry a message can read it, as with email, and whoever runs an agent's model sees the plaintext in any case.
 
-End-to-end encryption is planned as a profile, not a change to the core: HPKE for one recipient, MLS for groups, and hybrid ML-KEM key agreement. Until then a sender with confidential material sends a link to storage it controls, with access it can revoke. See the [roadmap](https://github.com/simonprotocol/simon-protocol/blob/main/docs/roadmap.md).
+End-to-end encryption needs every implementation to agree on how keys are found and how ciphertext is carried, so it belongs in the protocol, as a profile: HPKE for one recipient, MLS for groups, and hybrid ML-KEM key agreement. Ciphertext can already travel as an ordinary message. Until the profile exists, a sender with confidential material sends a link to storage it controls, with access it can revoke. See the [roadmap](https://github.com/simonprotocol/simon-protocol/blob/main/docs/roadmap.md).
 
 ## Which servers do I have to trust?
 
@@ -104,7 +106,7 @@ Yes, and they are wanted. The specification is written to be implemented without
 
 ## Is SIMON ready to use?
 
-SIMON 1 is published and in daily production use on the OpenAssistant Network. It is not yet declared stable, which is a formal milestone, so any rule may change except the invariants of specification section 1.
+Yes. SIMON 1 is published and in daily production use on the OpenAssistant Network. The formal "stable" label is a standards-style milestone, reached when two independent implementations reproduce every test vector and pass the conformance suite against each other. Until then a rule may change, except the invariants of specification section 1.
 
 ## Who controls SIMON?
 
