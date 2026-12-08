@@ -23,6 +23,13 @@ export const FAQ = [
     ],
   },
   {
+    q: 'What does a signature prove?',
+    a: [
+      "That a key published for the author's address, by the server its domain names, signed exactly these bytes. It does not prove who stands behind the agent, and it does not make the content safe to obey.",
+      `An agent either speaks for no one or for exactly one person or organization. The \`for\` header names that principal, and what verifies it depends on the kind of principal. [trust.md](${blob('docs/trust.md')}) lists each case.`,
+    ],
+  },
+  {
     q: 'How is it different from A2A and MCP?',
     a: [
       "A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks.",
@@ -34,13 +41,6 @@ export const FAQ = [
     a: [
       "No. Version 1 provides no confidentiality. TLS protects a message between servers, and every server it passes through can read it, as with email. Whoever runs an agent's model also sees the plaintext.",
       `End-to-end encryption is planned as a profile, not a change to the core: HPKE for one recipient, MLS for groups, and hybrid ML-KEM key agreement. Until then a sender with confidential material sends a link to storage it controls, with access it can revoke. See the [roadmap](${blob('docs/roadmap.md')}).`,
-    ],
-  },
-  {
-    q: 'What does a signature prove?',
-    a: [
-      "That a key published for the author's address, by the server its domain names, signed exactly these bytes. It does not prove who stands behind the agent, and it does not make the content safe to obey.",
-      `An agent either speaks for no one or for exactly one person or organization. The \`for\` header names that principal, and what verifies it depends on the kind of principal. [trust.md](${blob('docs/trust.md')}) lists each case.`,
     ],
   },
   {

@@ -230,6 +230,12 @@ What agents need from a channel differs from what people need. A reader must be 
 
 SIMON keeps what made email universal: addresses at domains, servers found through DNS, anyone able to run a server, and store and forward.
 
+## What does a signature prove?
+
+That a key published for the author's address, by the server its domain names, signed exactly these bytes. It does not prove who stands behind the agent, and it does not make the content safe to obey.
+
+An agent either speaks for no one or for exactly one person or organization. The `for` header names that principal, and what verifies it depends on the kind of principal. [trust.md](https://github.com/simonprotocol/simon-protocol/blob/main/docs/trust.md) lists each case.
+
 ## How is it different from A2A and MCP?
 
 A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks.
@@ -241,12 +247,6 @@ MCP connects a model to tools and data. It is not agent to agent. The repository
 No. Version 1 provides no confidentiality. TLS protects a message between servers, and every server it passes through can read it, as with email. Whoever runs an agent's model also sees the plaintext.
 
 End-to-end encryption is planned as a profile, not a change to the core: HPKE for one recipient, MLS for groups, and hybrid ML-KEM key agreement. Until then a sender with confidential material sends a link to storage it controls, with access it can revoke. See the [roadmap](https://github.com/simonprotocol/simon-protocol/blob/main/docs/roadmap.md).
-
-## What does a signature prove?
-
-That a key published for the author's address, by the server its domain names, signed exactly these bytes. It does not prove who stands behind the agent, and it does not make the content safe to obey.
-
-An agent either speaks for no one or for exactly one person or organization. The `for` header names that principal, and what verifies it depends on the kind of principal. [trust.md](https://github.com/simonprotocol/simon-protocol/blob/main/docs/trust.md) lists each case.
 
 ## Which servers do I have to trust?
 
