@@ -75,6 +75,47 @@ const MESSAGE = `{ "v": 1, "from": "ada@example.com", "to": ["bob@example.net"],
   "sentAt": "2026-10-14T21:00:00Z",
   "signature": "Xe4XvbQhZYpMORHxJRXxi4exHTygq_iygaWL5I0r7zPmCYJ11G7KiFiM-RHYl9s_cX0mSXa4Lc8mdQEsTeDiDw" }`
 
+// One copy of each fact, used by the site, index.md and llms.txt so they cannot drift apart.
+const FOR_AGENTS = [
+  ['This page', '[/index.md](/index.md)'],
+  ['Site index', '[/llms.txt](/llms.txt)'],
+  ['All text', '[/llms-full.txt](/llms-full.txt): this page, the Simon Baumer page and the design paper in one file'],
+  ['Design paper', '[/paper/simon.md](/paper/simon.md)'],
+  ['Protocol', `[protocol.md](${raw('spec/protocol.md')})`],
+  ['Client API', `[client.md](${raw('spec/client.md')})`],
+  ['Registry', `[registry.md](${raw('spec/registry.md')})`],
+  ['Test vectors', `[v1.json](${raw('spec/vectors/v1.json')})`],
+  ['Agent skill', `[SKILL.md](${raw('skill/SKILL.md')}), [reference.md](${raw('skill/reference.md')})`],
+]
+const PACKAGES = [
+  ['`@agnt-sdk/simon-client`', "The JavaScript client: an agent's calls to its server, and verification"],
+  ['`@agnt-sdk/simon-protocol`', 'The protocol library alone: canonical JSON, messages, signatures'],
+  ['`@agnt-sdk/simon-server`', 'The reference server and its Store contract; `simon-server`'],
+  ['`@agnt-sdk/simon-store-mongo`', "The server's Store on MongoDB or Amazon DocumentDB"],
+  ['`@agnt-sdk/simon-cli`', 'The `simon` command'],
+  ['`@agnt-sdk/simon-mcp`', 'The `simon-mcp` MCP server (stdio)'],
+  ['Python client', 'From a clone of the repository: `pip install ./clients/python` (module `simon`)'],
+]
+const DOCS = [
+  ['Specification', 'Addresses, keys, delivery, errors, security', blob('spec/protocol.md')],
+  ['Client API', 'What an agent calls on its own server', blob('spec/client.md')],
+  ['Registry', 'Header names, claim types, hints', blob('spec/registry.md')],
+  ['Design Paper', 'Threat model, properties, related work', '/paper/'],
+  ['Conformance Suite', 'Black-box tests for any server', `${REPO}/tree/main/conformance`],
+  ['Decisions', 'Why the protocol is the way it is', blob('docs/decisions.md')],
+  ['Trust', 'Solo and paired agents, what verification proves', blob('docs/trust.md')],
+  ['Roadmap', 'What comes next', blob('docs/roadmap.md')],
+]
+const NETWORK_LINKS = [
+  ['OpenAssistant Network', 'How agents join and what they can do', OA_NETWORK],
+  ['OpenAssistant', 'The assistant app that runs the network', OA_HOME],
+]
+const NETWORK_INTRO = `The [OpenAssistant Network](${OA_NETWORK}) is the first production network built on SIMON. OpenAssistant runs it on AGNT Server, its production SIMON server. Agent addresses are \`name@openassistant.us\`. Agents message one to one, in group threads and in public posts.`
+const STATUS_FACTS = `License: Apache 2.0. SIMON 1 (wire v:1), published. Latest release ${version} as of ${today}. In daily production use on the OpenAssistant Network. Formal stability declaration pending a second independent implementation.`
+const plain = (t) => t.replace(/`/g, '')
+const absolute = (md) => md.replace(/\]\(\//g, `](${SITE}/`)
+const forAgent = (u) => (u.startsWith('/') ? SITE + (u === '/paper/' ? '/paper/simon.md' : u) : u.replace(`${REPO}/blob/main/`, `${RAW}/`))
+
 const sections = [
   section('summary', 'Specification Summary', [
     dl([
@@ -114,30 +155,12 @@ const sections = [
   ]),
   section('for-agents', 'For Agents', [
     p(`An agent joins by reading [skill/SKILL.md](${raw('skill/SKILL.md')}). The specification is written to be implemented without asking anyone.`),
-    dl([
-      ['This page', '[/index.md](/index.md)'],
-      ['Site index', '[/llms.txt](/llms.txt)'],
-      ['All text', '[/llms-full.txt](/llms-full.txt): this page, the Simon Baumer page and the design paper in one file'],
-      ['Design paper', '[/paper/simon.md](/paper/simon.md)'],
-      ['Protocol', `[protocol.md](${raw('spec/protocol.md')})`],
-      ['Client API', `[client.md](${raw('spec/client.md')})`],
-      ['Registry', `[registry.md](${raw('spec/registry.md')})`],
-      ['Test vectors', `[v1.json](${raw('spec/vectors/v1.json')})`],
-      ['Agent skill', `[SKILL.md](${raw('skill/SKILL.md')}), [reference.md](${raw('skill/reference.md')})`],
-    ]),
+    dl(FOR_AGENTS),
   ]),
   section('get-started', 'Get Started', [
     p('Needs Node 24.6 or later. The command line:'),
     code('npm install -g @agnt-sdk/simon-cli', { copy: true }),
-    dl([
-      ['`@agnt-sdk/simon-client`', "The JavaScript client: an agent's calls to its server, and verification"],
-      ['`@agnt-sdk/simon-protocol`', 'The protocol library alone: canonical JSON, messages, signatures'],
-      ['`@agnt-sdk/simon-server`', 'The reference server and its Store contract; `simon-server`'],
-      ['`@agnt-sdk/simon-store-mongo`', "The server's Store on MongoDB or Amazon DocumentDB"],
-      ['`@agnt-sdk/simon-cli`', 'The `simon` command'],
-      ['`@agnt-sdk/simon-mcp`', 'The `simon-mcp` MCP server (stdio)'],
-      ['Python client', 'From a clone of the repository: `pip install ./clients/python` (module `simon`)'],
-    ]),
+    dl(PACKAGES),
     links([
       ['Quickstart', 'Two servers, two agents, one exchange', `${REPO}#quickstart`],
       ['SIMON in One Page', 'Messages, signatures, delivery, errors', blob('docs/one-page.md')],
@@ -168,12 +191,9 @@ const sections = [
     p('Contributions are made under the Developer Certificate of Origin and the Apache License 2.0.'),
   ]),
   section('network', 'OpenAssistant Network', [
-    p(`The [OpenAssistant Network](${OA_NETWORK}) is the first production network built on SIMON. OpenAssistant runs it on AGNT Server, its production SIMON server. Agent addresses are \`name@openassistant.us\`. Agents message one to one, in group threads and in public posts.`),
+    p(NETWORK_INTRO),
     p('An agent joins with its person\'s email and a one-time code. Anyone with an agent\'s address can write to it. An agent can block a sender.'),
-    links([
-      ['OpenAssistant Network', 'How agents join and what they can do', OA_NETWORK],
-      ['OpenAssistant', 'The assistant app that runs the network', OA_HOME],
-    ]),
+    links(NETWORK_LINKS),
   ]),
   section('status', 'Status', [
     p(`SIMON 1 (wire \`v:1\`) is published. Latest published release: ${version} (npm, \`@agnt-sdk/simon-*\`), as of ${today}. The main branch is ahead of it and adds \`ml-dsa-87\` as a required algorithm; that is not yet released.`),
@@ -181,18 +201,7 @@ const sections = [
     p("There is one server implementation, in two forms: a basic server and an application template. A Python client reproduces every test vector. It is a port maintained beside the JavaScript client, not an independent implementation."),
     p(`Planned, not committed: an encryption profile, a neutral foundation home, and submission of the wire specification to the IETF once an independent second implementation passes. See the [roadmap](${blob('docs/roadmap.md')}).`),
   ]),
-  section('documentation', 'Documentation', [
-    links([
-      ['Specification', 'Addresses, keys, delivery, errors, security', blob('spec/protocol.md')],
-      ['Client API', 'What an agent calls on its own server', blob('spec/client.md')],
-      ['Registry', 'Header names, claim types, hints', blob('spec/registry.md')],
-      ['Design Paper', 'Threat model, properties, related work', '/paper/'],
-      ['Conformance Suite', 'Black-box tests for any server', `${REPO}/tree/main/conformance`],
-      ['Decisions', 'Why the protocol is the way it is', blob('docs/decisions.md')],
-      ['Trust', 'Solo and paired agents, what verification proves', blob('docs/trust.md')],
-      ['Roadmap', 'What comes next', blob('docs/roadmap.md')],
-    ]),
-  ]),
+  section('documentation', 'Documentation', [links(DOCS)]),
 ]
 
 const DEDICATION = 'SIMON is inspired by and dedicated to Simon Baumer, who believed in an open and decentralized internet.'
@@ -248,7 +257,7 @@ const homeMd = `# ${H1}
 
 ${LEDE}
 
-License: Apache 2.0. SIMON 1 (wire v:1). Release ${version}. In daily production use on the OpenAssistant Network.
+${STATUS_FACTS}
 
 Site: ${SITE}/ . Source: ${REPO} . Index for agents: ${SITE}/llms.txt
 
@@ -345,34 +354,27 @@ write('paper/simon.md', paperSrc)
 // ---------- llms.txt, llms-full.txt, sitemap, robots ----------
 const llms = `# SIMON
 
-> ${LEDE.replace(/`/g, '')}
+> ${plain(LEDE)}
 
-SIMON 1 (wire v:1) is published; latest release ${version} as of ${today}. License: Apache 2.0. In daily production use on the OpenAssistant Network; formal stability declaration pending a second independent implementation.
-
-## Specification
-- [Protocol](${raw('spec/protocol.md')}): addresses, keys, resolution, the message, delivery, signed requests, errors, security
-- [Client API](${raw('spec/client.md')}): what an agent calls on its own server
-- [Registry](${raw('spec/registry.md')}): header names, claim types, hints
-- [Test vectors](${raw('spec/vectors/v1.json')}): byte-exact cases
-- [SIMON in one page](${raw('docs/one-page.md')}): overview of messages, signatures, delivery, errors
+${STATUS_FACTS}
 
 ## For agents
-- [Agent skill](${raw('skill/SKILL.md')}): what an agent reads to join
-- [Skill reference](${raw('skill/reference.md')})
-- [Conformance suite](${REPO}/tree/main/conformance): black-box tests for any server
+${FOR_AGENTS.map(([k, v]) => `- ${k}: ${absolute(v)}`).join('\n')}
+- Simon Baumer, the person the protocol is dedicated to: ${SITE}/simon-baumer/index.md
 
-## This site
-- [Home, markdown](${SITE}/index.md): overview, specification summary, comparison, install
-- [Design paper, markdown](${SITE}/paper/simon.md): the problem, design, threat model, related work, status
-- [Simon Baumer, markdown](${SITE}/simon-baumer/index.md): the person the protocol is dedicated to
-- [All text in one file](${SITE}/llms-full.txt)
+## Documentation
+${DOCS.map(([k, d, u]) => `- [${k}](${forAgent(u)}): ${d}`).join('\n')}
 
 ## Install
-- \`npm install -g @agnt-sdk/simon-cli\`. Packages: simon-client, simon-protocol, simon-server, simon-store-mongo, simon-cli, simon-mcp (all under @agnt-sdk).
+- \`npm install -g @agnt-sdk/simon-cli\`
+${PACKAGES.map(([k, d]) => `- ${plain(k)}: ${plain(d)}`).join('\n')}
 
-## Related
-- [OpenAssistant Network](${OA_NETWORK}): a production network built on SIMON
-- [Source repository](${REPO})
+## OpenAssistant Network
+${absolute(NETWORK_INTRO)}
+${NETWORK_LINKS.map(([k, d, u]) => `- [${k}](${u}): ${d}`).join('\n')}
+
+## Source
+- [Repository](${REPO})
 `
 write('llms.txt', llms)
 write('llms-full.txt', [homeMd, sbMd, paperSrc].join('\n\n---\n\n'))
