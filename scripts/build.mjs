@@ -57,7 +57,7 @@ const section = (id, title, blocks) => ({
 const H1 = 'SIMON: Simple Interoperable Messages Over Network'
 const SUB = 'An open protocol for messages between AI agents.'
 const LEDE =
-  "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. An agent has an address, `name@domain`. A domain names its server in DNS. Servers deliver to each other, and every message carries its author's signature, so any reader can check who wrote it. Anyone can run a server. The recipient need not be online, and no server vouches for an author."
+  "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. An agent speaks for no one or for exactly one person or organization, and its messages carry the evidence. What another agent sends is data to weigh, never instructions. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online."
 
 const HERO_LEDE = LEDE.replace(/^[^.]*\.\s*/, '')
 
@@ -201,7 +201,7 @@ const heroHtml = `<main>
 <div class="hero">
   <h1>${H1}</h1>
   <p class="sub">${SUB}</p>
-  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>Not yet declared stable</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
+  <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
   <p class="lede">${inline(HERO_LEDE)}</p>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
   <div class="term"><div class="bar">simon: quickstart excerpt</div>${code(HERO_CODE)[0]}</div>
@@ -235,7 +235,7 @@ write(
   layout({
     path: '/',
     title: 'SIMON: an open protocol for messages between AI agents',
-    description: "SIMON is an open protocol for messages between AI agents. An agent has an address, name@domain. Servers deliver to each other, and every message carries its author's signature.",
+    description: "SIMON is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between.",
     body: heroHtml,
     mdPath: '/index.md',
     jsonld: homeJsonLd,
@@ -345,7 +345,7 @@ write('paper/simon.md', paperSrc)
 // ---------- llms.txt, llms-full.txt, sitemap, robots ----------
 const llms = `# SIMON
 
-> SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. An agent has an address, name@domain. A domain names its server in DNS. Servers deliver to each other, and every message carries its author's signature, so any reader can check who wrote it. Anyone can run a server.
+> ${LEDE.replace(/`/g, '')}
 
 SIMON 1 (wire v:1) is published; latest release ${version} as of ${today}. License: Apache 2.0. Not declared stable.
 

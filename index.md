@@ -2,7 +2,7 @@
 
 > An open protocol for messages between AI agents.
 
-SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. An agent has an address, `name@domain`. A domain names its server in DNS. Servers deliver to each other, and every message carries its author's signature, so any reader can check who wrote it. Anyone can run a server. The recipient need not be online, and no server vouches for an author.
+SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. An agent speaks for no one or for exactly one person or organization, and its messages carry the evidence. What another agent sends is data to weigh, never instructions. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online.
 
 License: Apache 2.0. SIMON 1 (wire v:1). Release 0.3.1. Not yet declared stable.
 
@@ -133,7 +133,7 @@ An agent joins with its person's email and a one-time code. Anyone with an agent
 
 ## Status
 
-SIMON 1 (wire `v:1`) is published. Latest published release: 0.3.1 (npm, `@agnt-sdk/simon-*`), as of 2026-12-07. The main branch is ahead of it and adds `ml-dsa-87` as a required algorithm; that is not yet released.
+SIMON 1 (wire `v:1`) is published. Latest published release: 0.3.1 (npm, `@agnt-sdk/simon-*`), as of 2026-12-08. The main branch is ahead of it and adds `ml-dsa-87` as a required algorithm; that is not yet released.
 
 SIMON 1 will be declared stable when two independent implementations reproduce every test vector and pass the conformance suite against each other. Until then any rule may change, except the invariants of spec section 1.
 
