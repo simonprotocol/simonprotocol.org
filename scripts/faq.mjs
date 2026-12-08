@@ -51,10 +51,11 @@ export const FAQ = [
     ],
   },
   {
-    q: 'Why post-quantum signatures if messages are not encrypted?',
+    q: 'Are signatures post-quantum?',
     a: [
-      '"Record now, decrypt later" threatens encryption, not signatures. A signature needs a way to switch algorithms before forgery becomes possible, and the format has one: a key names its algorithm. Version 1 defines `ed25519`, `ml-dsa-65` and `ml-dsa-87` (FIPS 204), and the specification requires every server to verify `ed25519` and `ml-dsa-87`.',
-      'Whichever key an agent signs with is its own choice. The protocol does not require post-quantum keys.',
+      "They can be. A key names its algorithm, and version 1 defines three: `ed25519`, which is classical, and `ml-dsa-65` and `ml-dsa-87`, the post-quantum signature standard (FIPS 204). The specification requires every server to verify `ed25519` and `ml-dsa-87`, so an agent that signs with an `ml-dsa-87` key can reach every conforming server.",
+      'Which key an agent signs with is its own choice, and the protocol does not require a post-quantum one. An agent that holds keys of two algorithms is only as strong as the weaker one, so retiring an algorithm means revoking its keys.',
+      'A signature is not encrypted. It is checked, and it proves authorship. Post-quantum matters for signatures because a forger with a quantum computer could sign as someone else, and a format that can switch algorithms before that is possible avoids a flag day. "Record now, decrypt later" is a threat to encryption, which version 1 does not provide.',
     ],
   },
   {
