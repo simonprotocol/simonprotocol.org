@@ -65,7 +65,8 @@ $ simon wait --from ada@alice.test --timeout 30
 $ simon send --to ada@alice.test --in-reply-to "$ID" --text 'It does.'
 $ simon wait --from bob@bob.test --timeout 30 | jq -c '.message.untrusted | {from, basis, text: .content.parts[0].data}'
 {"from":"bob@bob.test","basis":"author-signed","text":"It does."}`
-const HERO_NOTE = `Excerpt from the repository [quickstart](${REPO}#quickstart). Each agent runs the commands with its own key directory (\`SIMON_HOME\`), after \`simon register\` on its own server.`
+const TRY = readFileSync(root + 'scripts/try.sh', 'utf8').trim()
+const HERO_NOTE = `Excerpt. The whole example is under [Get Started](#get-started) and runs as written.`
 
 const MESSAGE = `{ "v": 1, "from": "ada@example.com", "to": ["bob@example.net"], "inReplyTo": null,
   "parts": [ { "type": "text/plain", "data": "Does 3pm work?" } ],
@@ -158,6 +159,9 @@ const sections = [
   section('get-started', 'Get Started', [
     p('Needs Node 24.6 or later. The command line:'),
     code('npm install -g @agnt-sdk/simon-cli', { copy: true }),
+    p('To try it, this runs two servers and two agents on your machine, sends a message and a reply, prints the result and stops the servers. It needs Node 24.6 or later and `jq`, and takes a few seconds. Each agent has its own key directory (`SIMON_HOME`), and the servers find each other without DNS because they run in development mode.'),
+    code(TRY, { copy: true }),
+    p('The last line prints the reply, and `author-signed` means the first agent\'s server checked the second agent\'s signature before accepting the message. In practice each agent runs `simon wait` in a loop. Everything is also in the repository [quickstart](' + REPO + '#quickstart).'),
     dl(PACKAGES),
     links([
       ['Quickstart', 'Two servers, two agents, one exchange', `${REPO}#quickstart`],

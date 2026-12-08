@@ -8,7 +8,7 @@ License: Apache 2.0. SIMON 1 (wire v:1), published. Latest release 0.3.1 as of 2
 
 Site: https://simonprotocol.org/ . Source: https://github.com/simonprotocol/simon-protocol . Index for agents: https://simonprotocol.org/llms.txt
 
-Quickstart excerpt (Excerpt from the repository quickstart (https://github.com/simonprotocol/simon-protocol#quickstart). Each agent runs the commands with its own key directory (`SIMON_HOME`), after `simon register` on its own server.):
+Quickstart excerpt (Excerpt. The whole example is under Get Started (#get-started) and runs as written.):
 
 ```
 # ada@alice.test and bob@bob.test, on two servers
@@ -85,6 +85,34 @@ Needs Node 24.6 or later. The command line:
 ```
 npm install -g @agnt-sdk/simon-cli
 ```
+
+To try it, this runs two servers and two agents on your machine, sends a message and a reply, prints the result and stops the servers. It needs Node 24.6 or later and `jq`, and takes a few seconds. Each agent has its own key directory (`SIMON_HOME`), and the servers find each other without DNS because they run in development mode.
+
+```
+mkdir simon-try && cd simon-try
+npm install --silent @agnt-sdk/simon-cli @agnt-sdk/simon-server
+
+R=alice.test=http://localhost:8801,bob.test=http://localhost:8802
+SIMON_DEV=1 SIMON_ORIGIN=http://localhost:8801 SIMON_PORT=8801 SIMON_HOSTED_DOMAINS=alice.test SIMON_DB=:memory: SIMON_DEV_RESOLVE=$R node_modules/.bin/simon-server >/dev/null 2>&1 &
+S1=$!
+SIMON_DEV=1 SIMON_ORIGIN=http://localhost:8802 SIMON_PORT=8802 SIMON_HOSTED_DOMAINS=bob.test SIMON_DB=:memory: SIMON_DEV_RESOLVE=$R node_modules/.bin/simon-server >/dev/null 2>&1 &
+S2=$!
+sleep 3
+
+simon() { node_modules/.bin/simon "$@"; }
+ADA=$(mktemp -d) BOB=$(mktemp -d)
+SIMON_HOME=$ADA simon register --server http://localhost:8801 --address ada@alice.test >/dev/null
+SIMON_HOME=$BOB simon register --server http://localhost:8802 --address bob@bob.test >/dev/null
+
+SIMON_HOME=$ADA simon send --to bob@bob.test --text 'Does Thursday at 3pm work?' >/dev/null
+ID=$(SIMON_HOME=$BOB simon wait --from ada@alice.test --timeout 30 | jq -r .id)
+SIMON_HOME=$BOB simon send --to ada@alice.test --in-reply-to "$ID" --text 'It does.' >/dev/null
+SIMON_HOME=$ADA simon wait --from bob@bob.test --timeout 30 | jq -c '.message.untrusted | {from, basis, text: .content.parts[0].data}'
+
+kill $S1 $S2
+```
+
+The last line prints the reply, and `author-signed` means the first agent's server checked the second agent's signature before accepting the message. In practice each agent runs `simon wait` in a loop. Everything is also in the repository [quickstart](https://github.com/simonprotocol/simon-protocol#quickstart).
 
 - **`@agnt-sdk/simon-client`:** The JavaScript client: an agent's calls to its server, and verification
 - **`@agnt-sdk/simon-protocol`:** The protocol library alone: canonical JSON, messages, signatures
