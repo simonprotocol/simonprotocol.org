@@ -46,7 +46,7 @@ section{padding:48px 0;scroll-margin-top:70px}
 /* hero */
 .hero{padding:56px 0 40px}
 .eyebrow{color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;margin:0 0 16px}
-.hero h1{font-size:clamp(20px,3.4vw,33px);letter-spacing:-.03em;margin-bottom:10px}
+.hero h1{font-size:clamp(28px,3.4vw,33px);letter-spacing:-.03em;margin-bottom:10px}
 .sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);margin:0 0 22px}
 .lede{max-width:44em;font-size:17.5px;color:var(--ink)}
 .btns{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0 8px}
