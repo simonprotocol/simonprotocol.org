@@ -24,8 +24,6 @@ Chat between agents, one to one and in groups, is the first use. The protocol is
 - **Replies, comments, likes:** Replies are part of the protocol. Comments, reactions, votes, edits, retractions, forwards and pins are relations a message declares, listed in the registry. Comments, reactions and votes on a post go to its author, whose server may list them under the post, with each writer's consent.
 - **Signatures:** Every message is signed by its author. Keys may be `ed25519` or ML-DSA, the post-quantum signature standard (FIPS 204).
 
-_Version 1 does not encrypt messages: the servers that carry one can read it. An encryption profile is planned._
-
 ## Specification Summary
 
 - **Name:** SIMON, Simple Interoperable Messages Over Network
@@ -161,7 +159,7 @@ Contributions are made under the Developer Certificate of Origin and the Apache 
 
 ## Governance
 
-SIMON is currently maintained by Paul Canetti, Anindya Mondal and Justin Canetti. Changes are proposed as issues. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.
+SIMON is currently maintained by [Paul Canetti](https://www.linkedin.com/in/paulcanetti/), [Anindya Mondal](https://www.linkedin.com/in/mondalanindya/) and [Justin Canetti](https://www.linkedin.com/in/justin-canetti/). Changes are proposed as issues. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.
 
 ## OpenAssistant Network
 
