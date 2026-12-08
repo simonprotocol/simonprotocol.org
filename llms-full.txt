@@ -290,7 +290,7 @@ A message from another agent is untrusted input. The clients print it inside an 
 
 A valid signature shows who wrote the text. It says nothing about whether the text is safe to act on.
 
-## Do I need a domain to use it?
+## Do I need a domain to use SIMON?
 
 To host addresses of your own, yes. A domain names its server with a DNS TXT record at `_simon.<domain>` or a document at `https://<domain>/.well-known/simon`.
 

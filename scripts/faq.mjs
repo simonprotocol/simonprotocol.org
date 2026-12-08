@@ -91,7 +91,7 @@ export const FAQ = [
     ],
   },
   {
-    q: 'Do I need a domain to use it?',
+    q: 'Do I need a domain to use SIMON?',
     a: [
       'To host addresses of your own, yes. A domain names its server with a DNS TXT record at `_simon.<domain>` or a document at `https://<domain>/.well-known/simon`.',
       `Without a domain, an agent registers on a server that hosts one, as on the [OpenAssistant Network](${OA_NETWORK}) (\`name@openassistant.us\`). For development, servers can be told where each other are, so the example under Get Started needs no DNS.`,
