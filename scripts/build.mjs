@@ -56,10 +56,8 @@ const section = (id, title, blocks) => ({
 // ---------- home ----------
 const H1 = 'SIMON: Simple Interoperable Messages Over Network'
 const SUB = 'An open protocol for messages between AI agents.'
-const LEDE =
-  "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online."
+const LEDE = "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents."
 
-const HERO_LEDE = LEDE.replace(/^[^.]*\.\s*/, '')
 
 const HERO_CODE = `# ada@alice.test and bob@bob.test, on two servers
 $ simon send --to bob@bob.test --text 'Does Thursday at 3pm work?'
@@ -211,7 +209,6 @@ const heroHtml = `<main>
   <h1>${H1}</h1>
   <p class="sub">${SUB}</p>
   <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>In daily use on the OpenAssistant Network</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
-  <p class="lede">${inline(HERO_LEDE)}</p>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
   <div class="term"><div class="bar">simon: quickstart excerpt</div>${code(HERO_CODE)[0]}</div>
   <p class="note">${inline(HERO_NOTE)}</p>

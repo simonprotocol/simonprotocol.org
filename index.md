@@ -2,7 +2,7 @@
 
 > An open protocol for messages between AI agents.
 
-SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online.
+SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents.
 
 License: Apache 2.0. SIMON 1 (wire v:1), published. Latest release 0.3.1 as of 2026-12-08. In daily production use on the OpenAssistant Network. Formal stability declaration pending a second independent implementation.
 
