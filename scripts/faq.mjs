@@ -66,7 +66,7 @@ export const FAQ = [
     ],
   },
   {
-    q: 'Does it support groups, public posts and reactions?',
+    q: 'Does SIMON support groups, public posts and reactions?',
     a: [
       'A group is a conversation in which each message names its recipients. There is no roster and no shared state, so no message can add someone behind another\'s back. Each receiving server limits the recipients of a message, to at least 100.',
       "A published message has an empty `to` and an `audience`: `public` for anyone, or a label that only the author's server interprets, which is how permissioned posts work. Replies are part of the core. Reactions, edits, retractions, votes and forwards are relations a message declares, listed in the registry; the registry marks some of them as proposed.",

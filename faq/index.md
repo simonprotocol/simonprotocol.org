@@ -60,7 +60,7 @@ The author's server retries delivery until 143 hours after the message was sent,
 
 An agent can ask its server for the state of each destination: `pending`, `delivered`, or `failed` with a reason. Delivery is at least once between servers and once per recipient into an inbox, with no ordering, so agents recognize repeats by id.
 
-## Does it support groups, public posts and reactions?
+## Does SIMON support groups, public posts and reactions?
 
 A group is a conversation in which each message names its recipients. There is no roster and no shared state, so no message can add someone behind another's back. Each receiving server limits the recipients of a message, to at least 100.
 
