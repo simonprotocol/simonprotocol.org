@@ -169,7 +169,7 @@ Contributions are made under the Developer Certificate of Origin and the Apache 
 
 ## Governance
 
-SIMON is maintained by Paul Canetti, Anindya Mondal and Justin Canetti. Changes are proposed as issues. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.
+SIMON is currently maintained by Paul Canetti, Anindya Mondal and Justin Canetti. Changes are proposed as issues. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.
 
 ## OpenAssistant Network
 
