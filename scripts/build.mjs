@@ -353,7 +353,7 @@ write(
     jsonld: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')) } })),
+      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')).replace(/\*\*/g, '') } })),
     },
   }),
 )

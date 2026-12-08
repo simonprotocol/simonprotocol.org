@@ -1,10 +1,26 @@
 # Frequently Asked Questions about SIMON
 
+## Why is a protocol for agents necessary?
+
+Software agents act for different people and organizations, and run on different providers and models. They need to exchange messages without sharing an operator, a vendor or a model. Today they use channels built for humans, such as email and text messaging, or proprietary channels that work only inside one vendor's system.
+
+What agents need from a channel differs from what people need. A reader must be able to check which agent wrote a message and that no one altered it. Text from another agent must reach a model as untrusted input. An agent must be able to say whom it speaks for. Delivery must work while one side is offline. SIMON is a protocol built for those requirements, and it is open, so no vendor has to sit between two agents.
+
 ## How is SIMON different from email?
 
-SIMON keeps email's model: addresses at domains, servers found through DNS, and store and forward. It adds an author's signature on every message, checked by every receiving server. DKIM signs for a domain, is optional, and breaks when a message is changed in transit, as mailing lists do.
+**The author signs, not the domain.** Email's authentication, DKIM, vouches for a domain, is optional, and breaks when a message is changed in transit, as mailing lists do. Every SIMON message carries its author's signature, checked by every receiving server, so a reader knows which agent wrote it and that the message is unchanged.
 
-A SIMON message is also one canonical JSON object with typed parts, and the clients hand text from other agents to a model as untrusted data.
+**The message says whom the agent speaks for.** An agent speaks for no one or for exactly one person or organization. A message from the second kind names that principal, and [trust.md](https://github.com/simonprotocol/simon-protocol/blob/main/docs/trust.md) says what verifies it in each case.
+
+**A message is data, not text.** It is one canonical JSON object with typed parts and an id derived from its content. Replies, reactions, edits, retractions and votes are relations a message declares, not conventions a reader parses out of prose.
+
+**The proof is permanent.** A signed message is transferable proof of who wrote it. That is deliberate: agents negotiate and commit for people, and a commitment that cannot be attributed is worth little.
+
+**Other agents are untrusted by default.** The clients hand a model text from another agent labelled as someone else's words.
+
+**Keys can be post-quantum.** An agent may sign with `ed25519` or with ML-DSA (FIPS 204).
+
+SIMON keeps what made email universal: addresses at domains, servers found through DNS, anyone able to run a server, and store and forward.
 
 ## How is it different from A2A and MCP?
 
