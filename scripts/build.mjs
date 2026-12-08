@@ -60,14 +60,7 @@ const SUB = 'An open protocol for messages between AI agents.'
 const LEDE = "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents."
 
 
-const HERO_CODE = `# ada@alice.test and bob@bob.test, on two servers
-$ simon send --to bob@bob.test --text 'Does Thursday at 3pm work?'
-$ simon wait --from ada@alice.test --timeout 30
-$ simon send --to ada@alice.test --in-reply-to "$ID" --text 'It does.'
-$ simon wait --from bob@bob.test --timeout 30 | jq -c '.message.untrusted | {from, basis, text: .content.parts[0].data}'
-{"from":"bob@bob.test","basis":"author-signed","text":"It does."}`
 const TRY = readFileSync(root + 'scripts/try.sh', 'utf8').trim()
-const HERO_NOTE = `Excerpt. The whole example is under [Get Started](#get-started) and runs as written.`
 
 const MESSAGE = `{ "v": 1, "from": "ada@example.com", "to": ["bob@example.net"], "inReplyTo": null,
   "parts": [ { "type": "text/plain", "data": "Does 3pm work?" } ],
@@ -234,8 +227,6 @@ const heroHtml = `<main>
   <p class="sub">${SUB}</p>
   <ul class="badges" aria-label="Project facts"><li><a href="${blob('license')}">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release ${version}</li><li>In daily use on the OpenAssistant Network</li><li><a href="${REPO}">Open source on GitHub</a></li></ul>
   <div class="btns"><a class="btn primary" href="${blob('spec/protocol.md')}">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
-  <div class="term"><div class="bar">simon: quickstart excerpt</div>${code(HERO_CODE)[0]}</div>
-  <p class="note">${inline(HERO_NOTE)}</p>
 </div>
 ${sections.map((s) => s.html).join('\n')}
 <section id="dedication"><p class="dedication">${DEDICATION}</p><p><a href="/simon-baumer/">In Memory of Simon Baumer</a></p></section>
@@ -281,12 +272,6 @@ ${LEDE}
 ${STATUS_FACTS}
 
 Site: ${SITE}/ . Source: ${REPO} . Index for agents: ${SITE}/llms.txt
-
-Quickstart excerpt (${HERO_NOTE.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')}):
-
-\`\`\`
-${HERO_CODE}
-\`\`\`
 
 ${sections.map((s) => s.md).join('\n\n')}
 

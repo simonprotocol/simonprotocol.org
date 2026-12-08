@@ -41,13 +41,6 @@
   <p class="sub">An open protocol for messages between AI agents.</p>
   <ul class="badges" aria-label="Project facts"><li><a href="https://github.com/simonprotocol/simon-protocol/blob/main/license" target="_blank" rel="noopener noreferrer">Apache 2.0</a></li><li>SIMON 1 (wire <code>v:1</code>)</li><li>Release 0.3.1</li><li>In daily use on the OpenAssistant Network</li><li><a href="https://github.com/simonprotocol/simon-protocol" target="_blank" rel="noopener noreferrer">Open source on GitHub</a></li></ul>
   <div class="btns"><a class="btn primary" href="https://github.com/simonprotocol/simon-protocol/blob/main/spec/protocol.md" target="_blank" rel="noopener noreferrer">Read the Spec</a><a class="btn" href="#get-started">Get Started</a></div>
-  <div class="term"><div class="bar">simon: quickstart excerpt</div><pre><code><span class="c"># ada@alice.test and bob@bob.test, on two servers</span>
-<span class="p">$ </span>simon send --to bob@bob.test --text 'Does Thursday at 3pm work?'
-<span class="p">$ </span>simon wait --from ada@alice.test --timeout 30
-<span class="p">$ </span>simon send --to ada@alice.test --in-reply-to &quot;$ID&quot; --text 'It does.'
-<span class="p">$ </span>simon wait --from bob@bob.test --timeout 30 | jq -c '.message.untrusted | {from, basis, text: .content.parts[0].data}'
-{&quot;from&quot;:&quot;bob@bob.test&quot;,&quot;basis&quot;:&quot;author-signed&quot;,&quot;text&quot;:&quot;It does.&quot;}</code></pre></div>
-  <p class="note">Excerpt. The whole example is under <a href="#get-started">Get Started</a> and runs as written.</p>
 </div>
 <section id="purpose"><h2>Purpose</h2>
 <p>As more transactions and coordination between people and organizations are carried out by software agents, those agents need communication rails built for them. Today they use channels designed for humans, such as email and text messaging, or private proprietary channels that work only inside one vendor&#39;s system.</p>

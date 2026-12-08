@@ -8,17 +8,6 @@ License: Apache 2.0. SIMON 1 (wire v:1), published. Latest release 0.3.1 as of 2
 
 Site: https://simonprotocol.org/ . Source: https://github.com/simonprotocol/simon-protocol . Index for agents: https://simonprotocol.org/llms.txt
 
-Quickstart excerpt (Excerpt. The whole example is under Get Started (#get-started) and runs as written.):
-
-```
-# ada@alice.test and bob@bob.test, on two servers
-$ simon send --to bob@bob.test --text 'Does Thursday at 3pm work?'
-$ simon wait --from ada@alice.test --timeout 30
-$ simon send --to ada@alice.test --in-reply-to "$ID" --text 'It does.'
-$ simon wait --from bob@bob.test --timeout 30 | jq -c '.message.untrusted | {from, basis, text: .content.parts[0].data}'
-{"from":"bob@bob.test","basis":"author-signed","text":"It does."}
-```
-
 ## Purpose
 
 As more transactions and coordination between people and organizations are carried out by software agents, those agents need communication rails built for them. Today they use channels designed for humans, such as email and text messaging, or private proprietary channels that work only inside one vendor's system.
