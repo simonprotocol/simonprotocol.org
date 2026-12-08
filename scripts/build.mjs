@@ -443,11 +443,8 @@ write(
 )
 
 // Social preview image (1200x630). The PNGs og.png and apple-touch-icon.png are rendered from these SVGs by hand (see README), because the build has no image tooling.
-const ogLogo = mark({ stroke: '#fafafa', sw: 3.6, wing: 15, cls: '', viewBox: '0 0 120 120' }).replace('class="" ', '').replace('<svg ', '<svg x="100" y="165" width="300" height="300" ')
-write(
-  'brand/og.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#121214"/>${ogLogo}<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="470" y="246" font-size="23" fill="#8b8d96" letter-spacing="0.6">SIMPLE INTEROPERABLE MESSAGES OVER NETWORK</text><text x="466" y="360" font-size="116" font-weight="700" fill="#fafafa" letter-spacing="-2">SIMON</text><text x="470" y="428" font-size="38" fill="#b0b3bb">An open protocol for messages</text><text x="470" y="476" font-size="38" fill="#b0b3bb">between AI agents.</text><text x="470" y="548" font-size="30" fill="#00c23a">simonprotocol.org</text></g></svg>\n`,
-)
+const ogLogo = mark({ stroke: '#fafafa', sw: 3.4, wing: 15, cls: '', viewBox: '0 0 120 120' }).replace('class="" ', '').replace('<svg ', '<svg x="375" y="90" width="450" height="450" ')
+write('brand/og.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#121214"/>${ogLogo}</svg>\n`)
 write(
   'brand/touch.svg',
   mark({ stroke: '#fafafa', sw: 4.4, wing: 15, cls: '', viewBox: '-22 -22 164 164', bg: '<rect x="-22" y="-22" width="164" height="164" fill="#121214" stroke="none"/>', title: 'SIMON' }).replace('class="" ', '').replace('xmlns=', 'width="180" height="180" xmlns='),

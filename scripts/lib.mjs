@@ -93,7 +93,7 @@ const COPY_JS = `(function(){
   });
 })();`
 
-export const OG_ALT = 'SIMON: Simple Interoperable Messages Over Network. An open protocol for messages between AI agents. Six arrows point outward from a central gap.'
+export const OG_ALT = 'The SIMON logo: six white arrows pointing outward from an empty center, on dark gray.'
 
 export const NAV = [
   ['How It Works', '/#how-it-works'],
