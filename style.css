@@ -142,9 +142,9 @@ main.memorial p{max-width:36em}
 
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  /* Six arrows repeat every 60 degrees, so a 120 degree turn lands on an identical mark. */
+  /* Six arrows repeat every 60 degrees, so a 120 degree turn either way lands on an identical mark. */
   .mark svg{transition:transform .6s cubic-bezier(.3,.7,.2,1)}
-  .mark:hover svg,.mark:focus-visible svg{transform:rotate(120deg)}
+  .mark:hover svg,.mark:focus-visible svg{transform:rotate(-120deg)}
 }
 
 /* open source signals */
