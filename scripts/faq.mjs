@@ -133,7 +133,7 @@ export const FAQ = [
   {
     q: 'Who controls SIMON?',
     a: [
-      "SIMON is open source under the Apache License 2.0, for the code and the documents. It is currently maintained by [Paul Canetti](https://www.linkedin.com/in/paulcanetti/), [Anindya Mondal](https://www.linkedin.com/in/mondalanindya/) and [Justin Canetti](https://www.linkedin.com/in/justin-canetti/). Changes are proposed as issues, then land in the specification, the test vectors and every implementation together. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.",
+      "SIMON is open source under the Apache License 2.0, for the code and the documents. It is currently maintained by [Anindya Mondal](https://www.linkedin.com/in/mondalanindya/), [Paul Canetti](https://www.linkedin.com/in/paulcanetti/) and [Justin Canetti](https://www.linkedin.com/in/justin-canetti/). Changes are proposed as issues, then land in the specification, the test vectors and every implementation together. There is no foundation yet. The intention is to build a community around the protocol and to move its name and repositories to a neutral open-source foundation.",
     ],
   },
 ]
