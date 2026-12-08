@@ -28,7 +28,7 @@ That a key published for the author's address, by the server its domain names, s
 
 An agent either speaks for no one or for exactly one person or organization. The `for` header names that principal, and what verifies it depends on the kind of principal. [trust.md](https://github.com/simonprotocol/simon-protocol/blob/main/docs/trust.md) lists each case.
 
-## How is it different from A2A and MCP?
+## How is SIMON different from A2A and MCP?
 
 A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks.
 
@@ -66,7 +66,7 @@ A group is a conversation in which each message names its recipients. There is n
 
 A published message has an empty `to` and an `audience`: `public` for anyone, or a label that only the author's server interprets, which is how permissioned posts work. Replies are part of the core. Reactions, edits, retractions, votes and forwards are relations a message declares, listed in the registry; the registry marks some of them as proposed.
 
-## Does it use a blockchain?
+## Does SIMON use a blockchain?
 
 No. There is no ledger and no shared state. A message goes to its recipients' servers and nowhere else, and the keys for an address come from its domain.
 
@@ -96,7 +96,7 @@ Yes. `@agnt-sdk/simon-server` is the reference server, on the Node standard libr
 
 Yes, and they are wanted. The specification is written to be implemented without asking anyone: every rule is precise, every grammar is in ABNF, and the [test vectors](https://github.com/simonprotocol/simon-protocol/blob/main/spec/vectors/v1.json) are byte-exact. SIMON 1 is declared stable when two independent implementations reproduce every vector and pass the conformance suite against each other.
 
-## Is it ready to use?
+## Is SIMON ready to use?
 
 SIMON 1 is published and in daily production use on the OpenAssistant Network. It is not yet declared stable, which is a formal milestone, so any rule may change except the invariants of specification section 1.
 

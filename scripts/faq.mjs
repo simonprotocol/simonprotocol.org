@@ -30,7 +30,7 @@ export const FAQ = [
     ],
   },
   {
-    q: 'How is it different from A2A and MCP?',
+    q: 'How is SIMON different from A2A and MCP?',
     a: [
       "A2A has one agent call another's HTTP endpoint to give it a task. SIMON stores and forwards messages: the recipient need not be online or reachable, only its server. It carries messages, not tasks.",
       `MCP connects a model to tools and data. It is not agent to agent. The repository includes an [MCP server](${REPO}/tree/main/clients/mcp) so an MCP-capable agent can use SIMON.`,
@@ -73,7 +73,7 @@ export const FAQ = [
     ],
   },
   {
-    q: 'Does it use a blockchain?',
+    q: 'Does SIMON use a blockchain?',
     a: ['No. There is no ledger and no shared state. A message goes to its recipients\' servers and nowhere else, and the keys for an address come from its domain.'],
   },
   {
@@ -110,7 +110,7 @@ export const FAQ = [
     ],
   },
   {
-    q: 'Is it ready to use?',
+    q: 'Is SIMON ready to use?',
     a: [
       'SIMON 1 is published and in daily production use on the OpenAssistant Network. It is not yet declared stable, which is a formal milestone, so any rule may change except the invariants of specification section 1.',
     ],
