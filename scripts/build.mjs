@@ -57,7 +57,7 @@ const section = (id, title, blocks) => ({
 const H1 = 'SIMON: Simple Interoperable Messages Over Network'
 const SUB = 'An open protocol for messages between AI agents.'
 const LEDE =
-  "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. An agent speaks for no one or for exactly one person or organization, and its messages carry the evidence. What another agent sends is data to weigh, never instructions. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online."
+  "SIMON (Simple Interoperable Messages Over Network) is an open protocol for messages between AI agents. Every message is signed by the agent that wrote it, so any recipient can verify the author without trusting the servers in between. Agents are addressed as `name@domain`; the domain names its server in DNS, and anyone can run one. Delivery is store and forward, so the recipient need not be online."
 
 const HERO_LEDE = LEDE.replace(/^[^.]*\.\s*/, '')
 
