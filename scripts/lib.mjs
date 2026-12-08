@@ -45,7 +45,7 @@ const MENU_JS = `(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();`
 
-// The logo turns clockwise as the page scrolls. A tap on the home page spins it back, fast, while the page scrolls to the top.
+// The logo turns clockwise as the page scrolls. A tap on the home page spins it back, fast, while the page scrolls to the top: it unwinds what it has turned and keeps going the same distance, so a deeper scroll spins it more. The six arrows repeat every 60 degrees, so ending on a multiple of 60 matches the resting mark.
 const LOGO_JS = `(function(){
   var a=document.querySelector('.mark'),g=a&&a.querySelector('svg');
   if(!g)return;
@@ -63,7 +63,8 @@ const LOGO_JS = `(function(){
     if(calm){window.scrollTo(0,0);return}
     if(busy)return;
     busy=true;
-    var y0=window.pageYOffset,from=y0*K,to=-720,t0=null,ms=750;
+    var y0=window.pageYOffset,from=y0*K,to=-60*Math.round(from/60),t0=null,ms=400+Math.min(y0,4000)*.15;
+    if(y0<2){busy=false;return}
     function step(t){
       if(t0===null)t0=t;
       var p=Math.min(1,(t-t0)/ms),q=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;

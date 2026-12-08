@@ -91,7 +91,8 @@
     if(calm){window.scrollTo(0,0);return}
     if(busy)return;
     busy=true;
-    var y0=window.pageYOffset,from=y0*K,to=-720,t0=null,ms=750;
+    var y0=window.pageYOffset,from=y0*K,to=-60*Math.round(from/60),t0=null,ms=400+Math.min(y0,4000)*.15;
+    if(y0<2){busy=false;return}
     function step(t){
       if(t0===null)t0=t;
       var p=Math.min(1,(t-t0)/ms),q=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
